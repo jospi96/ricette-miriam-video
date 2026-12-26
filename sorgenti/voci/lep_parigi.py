@@ -60,7 +60,7 @@ SC=[
  b('M',"La mousse è venuta perfetta. Peccato che sei tu.",M=dict(wide=1,mood=.9,lid=.15,brows=(.2,0),L=(-130,-335),R=(130,-335)),mus='VAL'),
 ]),
 ('g','par',PG,'VAL',[
- b('M',"Allora, insieme. La panna si ferma quando è morbida. Così.",M=dict(HAP,R=(160,-430)),S=dict(on='band',mood=.8),it=dict(b=P('bowl_',255,1240,lvl=.9,col2='#ffffff')),chip=[('500 ml','panna',.8),('morbida','non montata del tutto',2.2)],sera=1,D=dict(on='beret'),nz=1),
+ b('M',"Allora, insieme. La panna si ferma quando è morbida. Così.",M=dict(HAP,R=(160,-430)),S=dict(on='band',mood=.8),it=dict(b=P('bowl_',255,1240,lvl=.9,col2='#ffffff')),chip=[('190 ml','panna per ogni strato',.8),('morbida','non montata del tutto',2.2)],sera=1,D=dict(on='beret'),nz=1),
  b('M',"Prima lo strato fondente, poi il latte, poi il bianco. E tanta pazienza, in frigo.",nc=1,M=dict(R=(130,-335)),it=dict(b=P('mousse',255,1238)),chip=[('1','fondente',.6),('2','al latte',1.7),('3','bianco',2.5),('in frigo','tra uno strato e l\'altro',3.7)],sera=1),
  b('S',"La pazienza dove si compra?",nochip=1,S=dict(brows=(.5,-.2)),sera=1),
  b('J',"Posso aspettare anch'io?",nochip=1,J=dict(mood=.8,brows=(.6,-.2)),sera=1),

@@ -38,7 +38,7 @@ SC=[
 ]),
 ('d','calze',K4,'TAR',[
  b('M',"Prima prova: un dolce che sa di casa. Biscotti alla margarina!",M=HAP,it=dict(b=P('bowl_',340,1240,lvl=.7),q=P('scopa',905,1240)),fx=[('ding',0,.5)]),
- b('M',"Un chilo di farina, mezzo chilo di margarina morbida, zucchero a velo e due uova.",M=OK,chip=[('1 kg','farina',.2),('500 g','margarina morbida',1.4),('300 g','zucchero a velo',2.9),('2','uova',4.0)]),
+ b('M',"Un chilo di farina, mezzo chilo di margarina morbida, zucchero a velo e due uova.",M=OK,chip=[('1 kg','farina',.2),('500 g','margarina morbida',1.4),('250 g','zucchero a velo',2.9),('2','uova',4.0)]),
  b('M',"Un'ora di riposo, poi si stendono. Quindici minuti a centottanta gradi.",nc=1,it=dict(b=None,c=P('cookies',340,1238)),chip=[('1 ora','di riposo',.2),('180°','per 15 minuti',2.4)]),
  b('S',"Io faccio le formine! Questa è la Befana.",nochip=1,S=HAP,it=dict(c=P('befcook',400,1238))),
  b('B',"Quel naso è mio?",nochip=1,B=dict(wide=1.3,mood=-.5,brows=(0,.4),lid=0),mus=None),
@@ -48,7 +48,7 @@ SC=[
 ]),
 ('e','calze',K4,'TAR',[
  b('B',"Seconda prova. Lo voglio nero come il carbone.",B=dict(mood=-.2,brows=(0,.3)),it=dict(q=P('scopa',905,1240,lv=1))),
- b('M',"Salame turco! Biscotti senza glutine tritati, cacao, burro, zucchero e una tazzina di caffè.",M=HAP,it=dict(q=P('scopa',905,1240,lv=1),b=P('salami',340,1238)),chip=[('300 g','biscotti s. glutine',.9),('50 g','cacao amaro',2.6),('100 g','burro',3.4),('1','tazzina di caffè',4.6)]),
+ b('M',"Salame turco! Biscotti senza glutine tritati, cacao, burro, zucchero e una tazzina di caffè.",M=HAP,it=dict(q=P('scopa',905,1240,lv=1),b=P('salami',340,1238)),chip=[('200 g','biscotti s. glutine',.9),('50 g','cacao amaro',2.6),('50 g','burro e zucchero',3.4),('1','tazzina di caffè',4.6)]),
  b('M',"Due ore in congelatore, e si taglia a fette.",M=OK,nc=1,chip=[('2 ore','in congelatore',.2)],it=dict(b=P('salami',340,1238,n=4))),
  b('S',"Nel fiume di latte ci sta benissimo!",nochip=1,S=dict(HAP,R=(170,-560))),
  b('-',1.5,nochip=1,S=dict(dy=420,L=(-150,-620),R=(150,-620)),big=('SPLASH!',480,300,190),fx=[('whoosh',0,.8),('low',.2,.8),('pop',.4,.8)],shake=1,M=SHK,mus=None),

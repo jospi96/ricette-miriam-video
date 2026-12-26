@@ -26,7 +26,7 @@ SC=[
  b('U',"Interessante.",U=dict(brows=(.6,0),mood=.1),nochip=1),
  b('T',"Maestro, ho impanato il cellulare.",T=dict(mood=-.1,sweat=1),it=dict(t=P('telpan',690,1238)),nochip=1,fx=[('ring',1.3,.4)]),
  b('C',"Squilla. Rispondi, che è croccante.",C=dict(lid=.2,mood=.9),nochip=1),
- b('S',"Aglio, passata, un bicchiere d'acqua. Quaranta minuti.",nc=1,S=dict(lid=.35,mood=.2),it=dict(a=P('potty',300,1240,col='#c8402a')),chip=[('1 spicchio','aglio',.1),('700 g','passata',.7),('1 bicchiere','acqua',1.4),('40 min','sul fuoco',2.6)]),
+ b('S',"Aglio, passata, un bicchiere d'acqua. Quaranta minuti.",nc=1,S=dict(lid=.35,mood=.2),it=dict(a=P('potty',300,1240,col='#c8402a')),chip=[('2 spicchi','aglio',.1),('1 bottiglia','passata',.7),('1 bicchiere','acqua',1.4),('40 min','sul fuoco',2.6)]),
  b('U',"Lei ha talento.",U=dict(mood=.5,brows=(.6,-.1)),nochip=1),
  b('S',"È un dono.",S=dict(lid=.1,mood=1,brows=(.4,0)),nochip=1),
  b('D',"È a pagina quarantadue.",D=dict(lid=.35),nochip=1),
