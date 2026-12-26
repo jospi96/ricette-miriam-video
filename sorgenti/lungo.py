@@ -3,9 +3,9 @@ import sys,importlib; EPM=sys.argv[1]; MODE=sys.argv[2]; ARG=sys.argv[3:]
 sys.argv=['x','salmone','none']
 import film; import series; from series import *; import props3, rig; from props3 import *; 
 sys.path.insert(0,'/home/claude/corto/voice'); EM=importlib.import_module('lep_'+EPM); SC,V,END,OPT,META=EM.SC,EM.V,EM.END,EM.OPT,EM.META
-ALLC='SMDEZTBCGHJUN'
+ALLC='SMDEZTBCGHJUNRKIYAX'
 VD=f'/home/claude/corto/voice/LE_{EPM}/'; PW,PH=1920,1080
-COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1); COLR.update(B=(.85,.75,1),C=(1,.8,.9),G=(1,.82,.75),H=(.75,.9,1),J=(.8,.95,.9),U=(.95,.95,.8),N=(.75,1,.95))
+COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1); COLR.update(B=(.85,.75,1),C=(1,.8,.9),G=(1,.82,.75),H=(.75,.9,1),J=(.8,.95,.9),U=(.95,.95,.8),N=(.75,1,.95),R=(.6,1,1),K=(1,.95,.75),I=(.75,.9,1),Y=(1,.85,.6),A=(1,.9,.95),X=(.85,.8,1))
 rd=lambda k:sf.read(VD+k+'.wav',dtype='float32')[0]
 AU={}
 for n,_,_,_,L in SC:
@@ -37,7 +37,7 @@ PAL.update(PAL_L); BASE.update(BASE_L)
 ST={}; XPOS={}
 for n,bgk,pos,_,L in SC:
     if n not in BT: continue
-    p=pos or dict(M=0,S=1); XPOS[n]=p; cur_={k:dict(BASE[k]) for k in ALLC}; it={}; ST[n]=[]
+    p=dict(pos or dict(M=0,S=1)); 'D' in p and p.setdefault('Y',p['D']); XPOS[n]=p; cur_={k:dict(BASE[k]) for k in ALLC}; it={}; ST[n]=[]
     if OPT.get(n,{}).get('noap'): cur_['M']['apron']=False
     for q_,v_ in OPT.get(n,{}).get('st',{}).items(): cur_[q_].update(v_)
     for (a,z_,k,x) in BT[n]:
@@ -72,7 +72,7 @@ for n,B in BT.items():
         if 'z' in x: pz=True; continue
         w=x['w']; p=XPOS[n]
         if w=='D': x['z']=(p['D']-150,1000,1.72) if p['D']<1100 else WIDE; pz=True
-        elif w in p and i>0 and not pz and not x.get('chip') and not x.get('it') and not x.get('big') and not x.get('nz') and len(x['x'])<46: x['z']=(p[w]+(ST[n][i][0][w]['dx'])+(60 if p[w]<540 else -60),968,1.62); pz=True
+        elif w in p and w!='Y' and i>0 and not pz and not x.get('chip') and not x.get('it') and not x.get('big') and not x.get('nz') and len(x['x'])<46: x['z']=(p[w]+(ST[n][i][0][w]['dx'])+(60 if p[w]<540 else -60),968,1.62); pz=True
         else: pz=False
 def cm(c,z,sh=0,t=0): c.translate(960+sh*math.sin(t*61),540+sh*math.cos(t*53)); c.scale(z[2],z[2]); c.translate(-z[0],-z[1])
 # ---- sfondi larghi
@@ -179,11 +179,13 @@ import inspect
 _ks,_km=[set(inspect.signature(g).parameters) for g in(rig.seby,rig.miriam)]
 KS=lambda d:{k:v for k,v in d.items() if k in _ks}; KM=lambda d:{k:v for k,v in d.items() if k in _km}
 def person(c,w,x,y,s,t,d,m,talk):
+    if w=='X': return refuso(c,x+d.get('dx',0),y+d.get('dy',0),s,t,d,m)
+    if w=='R': return robot(c,x+d.get('dx',0),y+d.get('dy',0),s,t,d,m)
     d=dict(d); dx=d.pop('dx'); on=d.pop('on',None); ch=d.pop('chew',0); ck=d.pop('cheek',0); stir=d.pop('stir',0); spoon=d.pop('spoon',0); sweat=d.pop('sweat',0); tear=d.pop('tear',0); rig.PAL_.clear(); rig.PAL_.update(PAL.get(w,{})); x+=dx; y+=d.pop('dy',0); s*=SCL.get(w,1)
     if talk:
         d['m']=m
         if m>0 and d.get('R') in((110,-340),(130,-335)): d['R']=(135+20*math.sin(t*5),-390+20*math.sin(t*6.5))
-    if w in 'STJUN':
+    if w in 'STJUNKI':
         if ch>.5: d['m']=.3+.3*math.sin(t*24)
         if stir>.5: d['R']=(262+44*math.cos(t*7),-545+10*math.sin(t*7))
         d['sweat']=sweat>.5; seby(c,x,y,s,t,**KS(d)); hx_,hy=x+s*17*(1 if d['face']>=0 else -.6),y-s*712; f=d['face']*34*s
@@ -229,9 +231,11 @@ def chips2(c,t,B,i):
         c.save(); c.translate(1870-W_+1100*(1-u),64+k*98); rr(c,0,0,W_,82,41); fs(c,(1,.98,.92),6); text(c,q,36,57,46,hx('#c8372d'),ow=0,align=0); text(c,n,w+74,57,46,INK,ow=0,align=0); c.restore()
 def think(c,x,y,s,u,tail):
     if u<=0: return
-    L=[s]
-    if len(s)>19: ws=s.split(); n=min(range(1,len(ws)),key=lambda q:abs(len(' '.join(ws[:q]))-len(' '.join(ws[q:])))); L=[' '.join(ws[:n]),' '.join(ws[n:])]
-    series._bub(c,x,y,L,u,tail,68)
+    ws=s.split(); k=1 if len(s)<=19 else 2 if len(s)<=48 else 3; L=[s]
+    if k==2: n=min(range(1,len(ws)),key=lambda q:abs(len(' '.join(ws[:q]))-len(' '.join(ws[q:])))); L=[' '.join(ws[:n]),' '.join(ws[n:])]
+    if k==3: P=[(a,b_) for a in range(1,len(ws)-1) for b_ in range(a+1,len(ws))]; a,b_=min(P,key=lambda q:max(len(' '.join(ws[:q[0]])),len(' '.join(ws[q[0]:q[1]])),len(' '.join(ws[q[1]:])))); L=[' '.join(ws[:a]),' '.join(ws[a:b_]),' '.join(ws[b_:])]
+    c.select_font_face('Fredoka Light'); c.set_font_size(62); w=max(c.text_extents(l)[4] for l in L)/2+110
+    series._bub(c,min(x,1905-w),y+(26 if k==3 else 0),L,u,tail,68 if k<3 else 60)
 def splitcap(s):
     P=[];out=[]
     for p in re.findall(r'[^.?!]+[.?!]+|[^.?!]+$',s):
@@ -300,7 +304,8 @@ def scene(n,bgk):
         sc,yb=BG.get('sc',.98),BG.get('yb',1550)
         for k,(v,age) in I.items():
             if v[3].get('bk'): item(c,v,t,max(.02,back(age/.3)) if age<.3 else 1)
-        for w in sorted((w for w in p if w!='D'),key=lambda w:w==tk): person(c,w,p[w],yb,sc,t,s[w],m if tk in(w,'*') else 0,tk in(w,'*'))
+        for w in sorted((w for w in p if w not in 'DY'),key=lambda w:w==tk): person(c,w,p[w],yb,sc,t,s[w],m if tk in(w,'*') else 0,tk in(w,'*'))
+        if tk=='Y' and m>0: s['D']['mouth_']=.12+m*.8
         if 'D' in p: dog(c,p['D'],BG.get('yd',1520),BG.get('sd',1.02),t,s['D'])
         BG.get('front',counterw)(c)
         for k,(v,age) in I.items(): v[3].get('bk') or item(c,v,t,max(.02,back(age/.3)) if age<.3 else 1)
@@ -338,13 +343,13 @@ def zend(c,t,D,T):
     text(c,META['rt'],1200,y0+30,84,hx('#ffe9b0'),ow=22,font='Lilita One',a=ease(seg(t,.3,.6)))
     for i,n_ in enumerate(R):
         k=back(seg(t,.6+i*.35,.9+i*.35))
-        if k>0: c.save(); c.translate(720+900*(1-k),y0+90+i*104); rr(c,0,0,1120,86,43); fs(c,(1,.98,.92),6); text(c,n_,44,60,52,INK,ow=0,align=0); text(c,'nel libro',1080,58,38,hx('#3f7a3a'),ow=0,align=1); c.restore()
+        if k>0: c.save(); c.translate(720+900*(1-k),y0+90+i*104); rr(c,0,0,1120,86,43); fs(c,(1,.98,.92),6); text(c,n_,44,60,52,INK,ow=0,align=0); l_=META.get('ricl',['nel libro']*9)[i]; text(c,l_,1080,58,38,hx('#3f7a3a' if l_=='nel libro' else '#c8372d'),ow=0,align=1); c.restore()
     w=back(seg(t,.5,.9)); y=1075+500*(1-w)
     person(c,'M',160,y+230,.62,t,dict(BASE['M'],mood=1,look=(.3,-.3),R=(150,-600+14*math.sin(t*4))),mo(T,t,'zz'),bool(mo(T,t,'zz'))); person(c,'S',480,y+230,.62,t,dict(BASE['S'],mood=1,look=(.3,-.3)),0,0); stella(c,320,y+225,.62,t,look=(.3,-.7),wag=1,tongue=1,mouth_=.3)
     k=ease(seg(t,1.8,2.2))
-    if k>0: c.save(); c.translate(1280,700); c.scale(k,k); rr(c,-520,-64,1040,120,60); fs(c,hx('#ffde59'),8); text(c,'Il libro è su Amazon: link in descrizione',0,18,48,INK,ow=0); c.restore()
-    if t>T['zz'][1]+.2: k=ease(seg(t,T['zz'][1]+.2,T['zz'][1]+.6)); text(c,META['next'],1280,890,46,(1,1,1),ow=14,a=k)
-    text(c,"Animazione e voci create con l'IA",1280,812,32,(1,1,1),ow=8,a=.9*ease(seg(t,.6,1)))
+    if k>0: c.save(); c.translate(1280,700+max(0,len(R)-3)*60); c.scale(k,k); rr(c,-520,-64,1040,120,60); fs(c,hx('#ffde59'),8); text(c,'Il libro è su Amazon: link in descrizione',0,18,48,INK,ow=0); c.restore()
+    if t>T['zz'][1]+.2: k=ease(seg(t,T['zz'][1]+.2,T['zz'][1]+.6)); text(c,META['next'],1280,890+max(0,len(R)-3)*30,46,(1,1,1),ow=14,a=k)
+    text(c,"Animazione e voci create con l'IA",1280,812+max(0,len(R)-3)*60,32,(1,1,1),ow=8,a=.9*ease(seg(t,.6,1)))
     cap(c,t,'zz',END,'M',T)
     if t>D-.6: c.set_source_rgba(0,0,0,ease(seg(t,D-.6,D-.05))); c.paint()
 from sfondi import *

@@ -294,3 +294,233 @@ def telpan(c,x,y,t): dish(c,x,y,130); c.save(); c.translate(x,y-34); c.rotate(-.
 OGG['telpan']=telpan
 def libroc(c,x,y,t): c.save(); c.translate(x,y-20); book(c,0,-60,230,-.3); c.restore()
 OGG['libroc']=libroc
+# ================= giro del mondo
+def casette(k,y,cols,n=9,seed=2,h0=120):
+    r=random.Random(seed)
+    for i in range(n): x=-250+i*180; h=r.uniform(h0,h0+80); k.rectangle(x,y-h,172,h+200); fs(k,hx(cols[i%len(cols)]),6); k.rectangle(x-6,y-h-14,184,18); fs(k,hx('#c4694c'),5); [(rr(k,x+26+q*76,y-h+34,44,56,20 if len(cols)%2 else 4),fs(k,hx('#5a4a5a'),5)) for q in(0,1)]
+def venez(k):
+    grad(k,'#5fb8e8','#d8f0e0',440,1000); ell(k,1120,560,62,62,(1,.93,.55),0)
+    for pts,col in(([(-260,1100),(-260,640),(120,620),(190,700),(230,1100)],'#5f8f5a'),([(150,1100),(210,660),(560,600),(700,680),(760,1100)],'#4f7f52'),([(680,1100),(740,760),(1000,700),(1340,740),(1340,1100)],'#6a9c60')): k.move_to(*pts[0]); [k.line_to(*p) for p in pts[1:]]; k.close_path(); fs(k,hx(col),7)
+    k.rectangle(366,622,44,430); fs(k,(1,1,1),5); [(k.move_to(376+i*12,640),k.line_to(374+i*12,1040),k.set_source_rgba(.6,.8,.95,.8),k.set_line_width(4),k.stroke()) for i in range(3)]; [ell(k,388+a,1046,44,24,(1,1,1),0,a=.9) for a in(-40,0,40)]
+    casette(k,1130,('#f2c14e','#e58aa8','#4fa3b8','#e8803a','#7fae5a'),h0=60)
+    for x,h in((-190,440),(1010,400),(1270,470)):
+        limb(k,[(x,1200),(x+20,1200-h*.5),(x-6,1200-h)],24,hx('#a87a4a'),9)
+        for i in range(8): q=i*.785; k.move_to(x-6,1200-h); k.curve_to(x+80*math.cos(q),1140-h+60*math.sin(q),x+130*math.cos(q),1180-h+70*math.sin(q),x+150*math.cos(q),1240-h+80*math.sin(q)); k.curve_to(x+100*math.cos(q),1200-h+60*math.sin(q),x+50*math.cos(q),1190-h+30*math.sin(q),x-6,1200-h); fs(k,hx('#3f8f4a'),4)
+def pappag(c,t,x,q):
+    for i in range(3):
+        a=(t*(70+i*20)+i*600)%1800-350; y=540+i*50+18*math.sin(t*3+i); w=math.sin(t*12+i); c.save(); c.translate(a,y); poly(c,[(-40,0),(0,-18),(34,-10),(44,4),(10,16),(-60,20)]); fs(c,hx(('#e2583c','#4fa3b8','#f2c14e')[i]),5); c.move_to(-10,-6); c.line_to(-4,-50*w); c.line_to(18,-4); c.close_path(); fs(c,hx('#2f8f6a'),5); ell(c,30,-6,4,4,INK,0); c.restore()
+BGS['ven']=dict(f=venez,dyn=pappag,mus='VAL')
+def maroc(k):
+    grad(k,'#f2a65a','#fbe0a8',440,1050); ell(k,200,640,90,90,(1,.95,.7),0)
+    for y,col,a,p in((900,'#e8b060',60,.3),(980,'#dc9c48',46,1.7),(1070,'#cf8a3a',36,3.1)):
+        k.move_to(-260,1440); k.line_to(-260,y); [k.line_to(i,y+a*math.sin(i*.006+p)) for i in range(-260,1341,20)]; k.line_to(1340,1440); k.close_path(); fs(k,hx(col),6)
+    k.save(); k.translate(960,960); [ (k.rectangle(x,-h,w,h+60),fs(k,hx(c_),6)) for x,h,w,c_ in((-200,170,150,'#e6c49a'),(-60,300,90,'#f0d3a8'),(40,200,190,'#e6c49a'),(230,150,120,'#dcb688'))]; ell(k,-15,-300,46,46,hx('#4fa3b8'),6); k.rectangle(-60,-300,90,60); fs(k,hx('#f0d3a8'),6)
+    for x,h in((-150,90),(100,120),(280,80)): k.move_to(x-28,60); k.line_to(x-28,-h+30); k.arc(x,-h+30,28,math.pi,0); k.line_to(x+28,60); k.close_path(); fs(k,hx('#6a4a3a'),5)
+    k.restore(); 
+    for i in range(5): x=-200+i*330; k.move_to(x,440); k.line_to(x,560+20*(i%2)); k.set_source_rgb(*INK); k.set_line_width(4); k.stroke(); poly(k,[(x-34,600),(x,560),(x+34,600),(x+26,660),(x,684),(x-26,660)]); fs(k,hx(('#c8372d','#4fa3b8','#7a5aa0')[i%3]),6); ell(k,x,624,13,20,(1,.9,.5),0)
+BGS['mar']=dict(f=maroc,mus='SNK')
+def camel(c,x,y,t,mast=1):
+    c.save(); c.translate(x,y); K=hx('#d9a860'); q=6*math.sin(t*9)*mast; limb(c,[(-40,60),(-10,-120),(30,-260)],70,K,12); poly(c,[(-10,-330),(60,-372),(130,-330),(196,-286),(200,-236),(150,-214+q),(80,-226),(10,-250)]); fs(c,K,7); [ (c.move_to(6+k*34,-344),c.line_to(-6+k*34,-396),c.line_to(34+k*34,-352),c.close_path(),fs(c,K,6)) for k in(0,1)]
+    eye(c,92,-312,18,20,(.6,.3),0,1.,lid=.45,lidc=K); ell(c,184,-264,5,7,INK,0); c.move_to(130,-232+q*.5); c.curve_to(150,-222+q,176,-226+q,196,-244+q); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke(); [ell(c,-26+i*4,-60-i*60,16,13,hx(('#c8372d','#f2c14e')[i%2]),4) for i in range(3)]; c.restore()
+OGG['camel']=camel
+def cina(k):
+    grad(k,'#f4b8a8','#fdeed8',440,1050); ell(k,980,620,74,74,hx('#e8604a'),0)
+    for y,col,a,p,f in((830,'#a8c0b0',90,.2,.007),(930,'#86a890',70,2.2,.008),(1040,'#628f6c',50,4.,.006)): k.move_to(-260,1440); k.line_to(-260,y); [k.line_to(i,y-a*abs(math.sin(i*f+p))) for i in range(-260,1341,16)]; k.line_to(1340,1440); k.close_path(); fs(k,hx(col),6)
+    P=[(-260,900),(-60,820),(140,890),(330,800),(520,880),(700,810),(900,900),(1100,830),(1340,900)]
+    for (a,b),(d,e) in zip(P,P[1:]):
+        k.move_to(a,b); k.line_to(d,e); k.line_to(d,e+64); k.line_to(a,b+64); k.close_path(); fs(k,hx('#cbb89a'),6)
+        for j in range(5): u=j/5+.05; k.rectangle(a+(d-a)*u,b+(e-b)*u-18,20,18); fs(k,hx('#cbb89a'),4)
+    for a,b in P[1::2]: k.rectangle(a-44,b-70,88,150); fs(k,hx('#bda784'),6); k.rectangle(a-54,b-84,108,18); fs(k,hx('#a8916c'),5); rr(k,a-14,b-40,28,40,14); fs(k,hx('#5a4a3a'),4)
+def lant(c,t,x,q):
+    for i in range(7):
+        X=-190+i*230; c.save(); c.translate(X,430); c.rotate(.07*math.sin(t*1.6+i)); limb(c,[(0,0),(0,110)],4,INK,0); ell(c,0,170,58,50,hx('#d42f2f'),6); [ell(c,0,170,w,50) or (c.set_source_rgba(.45,.05,.05,.5),c.set_line_width(4),c.stroke()) for w in(20,40)]; rr(c,-26,112,52,16,5); fs(c,hx('#f2c14e'),5); rr(c,-26,212,52,16,5); fs(c,hx('#f2c14e'),5); [limb(c,[(a,230),(a,270)],4,hx('#f2c14e'),0) for a in(-12,0,12)]; c.restore()
+BGS['cin']=dict(f=cina,dyn=lant,mus='LUL')
+def messico(k):
+    grad(k,'#4fb0d8','#ffe6b0',440,1050)
+    for pts,col in(([(-260,1100),(-100,780),(60,700),(220,800),(420,1100)],'#c98a6a'),([(700,1100),(860,820),(1000,720),(1150,830),(1340,1100)],'#b87a5e')): k.move_to(*pts[0]); [k.line_to(*p) for p in pts[1:]]; k.close_path(); fs(k,hx(col),7)
+    k.rectangle(-300,1040,1800,400); fs(k,hx('#e8c07a'),6)
+    for i in range(6): w=300-i*44; k.rectangle(540-w/2-60,1040-(i+1)*42,w+120,42); fs(k,hx(('#d8b88a','#cba878')[i%2]),5)
+    k.rectangle(510,740,60,50); fs(k,hx('#a8885c'),5)
+    for x,h in((-150,380),(1230,420)):
+        limb(k,[(x,1160),(x,1160-h)],64,hx('#4f9a5a'),12); [limb(k,[(x,1160-h*.4-20*g),(x+g*92,1160-h*.4-20*g),(x+g*96,1160-h*.75)],42,hx('#4f9a5a'),12) for g in(-1,1)]; [limb(k,[(x+a,1180-h+20),(x+a,1140)],4,hx('#2f6f3a'),0) for a in(-14,0,14)]; ell(k,x,1124-h,18,14,hx('#e58aa8'),5)
+def papel(c,t,x,q):
+    c.move_to(-260,470); [c.line_to(i,470+36*abs(math.sin((i+260)*.0066))) for i in range(-260,1341,20)]; c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    for i in range(13):
+        X=-240+i*122; Y=474+36*abs(math.sin((X+320)*.0066)); c.save(); c.translate(X,Y); c.rotate(.06*math.sin(t*2.4+i)); c.move_to(0,0); c.line_to(104,0); c.line_to(104,96); [c.line_to(104-j*13,96+(12 if j%2 else 0)) for j in range(1,9)]; c.close_path(); fs(c,hx(('#e2583c','#f2c14e','#4fa3b8','#7fae5a','#e58aa8','#7a5aa0')[i%6]),4); [ell(c,a,b,9,9,(1,1,1),0,a=.8) for a,b in((30,34),(74,34),(52,58),(30,80),(74,80))]; c.restore()
+BGS['mes']=dict(f=messico,dyn=papel,mus='TAR')
+def arepas(c,x,y,t,n=4,ch=1):
+    dish(c,x,y,200)
+    for i,(a,b) in enumerate(((-90,-22),(90,-22),(0,-34),(0,-92))[:n]):
+        ell(c,x+a,y+b,78,30,hx('#f0d9a0'),6); 
+        if ch: c.move_to(x+a-72,y+b-14); c.curve_to(x+a-40,y+b+16,x+a+40,y+b+16,x+a+72,y+b-14); c.line_to(x+a+70,y+b-26); c.line_to(x+a-70,y+b-26); c.close_path(); fs(c,hx('#ffd45e'),4); limb(c,[(x+a+30,y+b),(x+a+32,y+b+24+4*math.sin(t*2+i))],9,hx('#ffd45e'),4)
+        ell(c,x+a,y+b-26,76,28,hx('#f7e6b8'),6); [ell(c,x+a+q,y+b-28+(q%3)*3,13,6,hx('#c98a3e'),0,a=.7) for q in(-36,-6,28)]
+OGG['arepas']=arepas
+def filante(c,t,q,dur):
+    u=ease(q/(dur*.7)); [ (c.move_to(980-60+i*18,760),c.curve_to(980+i*10,760-120*u,1120+i*8,560,1230+i*6,500),c.set_source_rgb(*INK),c.set_line_width(24),c.stroke(),c.move_to(980-60+i*18,760),c.curve_to(980+i*10,760-120*u,1120+i*8,560,1230+i*6,500),c.set_source_rgb(*hx('#ffd45e')),c.set_line_width(14),c.stroke()) for i in range(int(1+6*u))]
+def cuscus(c,x,y,t,v=1):
+    c.move_to(x-200,y-50); c.curve_to(x-170,y+6,x+170,y+6,x+200,y-50); c.close_path(); fs(c,hx('#4fa3b8'),7); ell(c,x,y-50,200,34,hx('#2f7f96'),6); poly(c,[(x-170,y-52),(x-90,y-118),(x,y-146),(x+90,y-118),(x+170,y-52),(x,y-34)]); fs(c,hx('#f2cf72'),6); r=random.Random(3); [ell(c,x+a,y-54-(1-abs(a)/170)*r.uniform(0,80),4,4,hx('#c9953a'),0) for a in(r.uniform(-150,150) for _ in range(70))]
+    if v: [ (c.save(),c.translate(x+a,y-b),c.rotate(q),rr(c,-26,-10,52,20,9),fs(c,hx(k),4),c.restore()) for a,b,q,k in((-80,96,.5,'#f08a3a'),(-20,140,-.3,'#7fae5a'),(50,128,.7,'#f08a3a'),(96,86,-.4,'#7fae5a'))]; [ell(c,x+a,y-b,10,10,hx('#e8c078'),4) for a,b in((-46,118),(18,112),(74,104),(-108,72),(0,80))]
+OGG['cuscus']=cuscus
+def ravioli(c,x,y,t,s_=0):
+    for g in(0,): ell(c,x,y-6,200,34,hx('#a87a4a'),7); c.rectangle(x-200,y-66,400,60); c.set_source_rgb(*hx('#d9b070')); c.fill(); [ (c.move_to(x+k*200,y-66),c.line_to(x+k*200,y-6),c.set_source_rgb(*INK),c.set_line_width(7),c.stroke()) for k in(-1,1)]; [limb(c,[(x-200+i*40,y-60),(x-200+i*40,y-4)],4,hx('#a87a4a'),0) for i in range(1,10)]; ell(c,x,y-66,200,38,hx('#e8c88a'),7); ell(c,x,y-66,176,30,hx('#7fae5a'),4)
+    if s_: [sock(c,x+a,y-100,.72,q,'#fbf2dc','#fbf2dc') for a,q in((-100,-.5),(0,.2),(100,.6))]; return
+    for a,b in((-110,-72),(0,-66),(110,-72),(-56,-94),(56,-94)): c.move_to(x+a-52,y+b+10); c.curve_to(x+a-46,y+b-52,x+a+46,y+b-52,x+a+52,y+b+10); c.curve_to(x+a+20,y+b+20,x+a-20,y+b+20,x+a-52,y+b+10); fs(c,hx('#fbf2dc'),6); [ (c.move_to(x+a+q,y+b-30+abs(q)*.4),c.line_to(x+a+q*.8,y+b-14+abs(q)*.3),c.set_source_rgb(*hx('#c9b48d')),c.set_line_width(5),c.stroke()) for q in(-28,-10,10,28)]
+    [ell(c,x-90+i*60+12*math.sin(t*2+i),y-150-90*((t*.5+i/4)%1),18,26,(1,1,1),0,a=.45*(1-(t*.5+i/4)%1)) for i in range(4)]
+OGG['ravioli']=ravioli
+def tacos(c,x,y,t,n=3):
+    dish(c,x,y,215)
+    for i in range(n):
+        a=x-124+i*124; [ell(c,a+q,y-92-(j%2)*12,20,17,hx(k),5) for j,(q,k) in enumerate(((-52,'#7fae5a'),(-28,'#a8562e'),(-4,'#e2583c'),(22,'#a8562e'),(46,'#7fae5a')))]; c.move_to(a-80,y-10); c.curve_to(a-84,y-110,a+84,y-110,a+80,y-10); c.close_path(); fs(c,hx('#f2c14e'),7); [ell(c,a+q,y-34-w,6,4,hx('#c98a3e'),0) for q,w in((-40,6),(-6,30),(30,14),(8,2))]
+OGG['tacos']=tacos
+def pepe(c,x,y,t): c.save(); c.translate(x,y-60); c.rotate(-.4+.05*math.sin(t*9)); c.move_to(-90,-10); c.curve_to(-60,-50,50,-40,110,30); c.curve_to(60,20,-40,40,-90,20); c.close_path(); fs(c,hx('#d42f2f'),7); c.move_to(-88,4); c.curve_to(-112,-6,-120,-30,-112,-46); c.set_source_rgb(*hx('#4f8f45')); c.set_line_width(15); c.stroke(); ell(c,-20,-14,34,7,(1,1,1),0,.1,.5); c.restore()
+OGG['pepe']=pepe
+def pacco(c,x,y,t,ap=0): rr(c,x-150,y-210,300,210,8); fs(c,hx('#c79468'),8); c.rectangle(x-22,y-206,44,202); c.set_source_rgb(*hx('#e6d2a0')); c.fill(); text(c,'FRAGILE',x-2,y-90,46,hx('#c8372d'),ow=0,font='Lilita One'); text(c,'(e permaloso)',x,y-50,26,INK,ow=0); [c.restore() for _ in ()]
+OGG['pacco']=pacco
+def pc(c,x,y,t): rr(c,x-150,y-200,300,190,14); fs(c,hx('#3a4048'),7); rr(c,x-134,y-186,268,162,6); fs(c,hx('#cfeaf2'),4); text(c,'CONCORSO',x,y-138,38,hx('#c8372d'),ow=0,font='Lilita One'); text(c,'4 Paesi, 4 piatti',x,y-100,28,INK,ow=0); rr(c,x-70,y-78,140,40,20); fs(c,hx('#7fae5a'),4); text(c,'ISCRITTI!',x,y-49,24,(1,1,1),ow=6); rr(c,x-190,y-14,380,20,8); fs(c,hx('#5a626c'),6)
+OGG['pc']=pc
+def zzz(c,t,q,dur): [bz(c,900+i*90+30*math.sin(t*2+i),560-((t*120+i*120)%480),90+i*10) for i in range(4)]
+def bz(c,x,y,z): text(c,'Z',x,y,z,(1,1,1),ow=20,font='Lilita One')
+def onde(c,t,q,dur):
+    a=min(1,q/.4)*min(1,(dur-q)/.4)
+    for i in range(14): c.arc(960,540,((q*700+i*110)%1540),0,6.3); c.set_source_rgba(*hx(('#8ad0f0','#f7b8c8','#ffe08a','#b8a0f0')[i%4]),a*.75); c.set_line_width(56); c.stroke()
+def cartello(s,s2):
+    def f(c,t,q,dur):
+        k=back(q/.35)*(1 if q<2.2 else max(0,1-(q-2.2)/.3))
+        if k>.02: c.save(); c.translate(430,250); c.scale(k,k); c.rotate(-.04); rr(c,-340,-120,680,230,40); fs(c,(1,.98,.92),9); text(c,s,0,-10,96,hx('#c8372d'),ow=0,font='Lilita One'); text(c,s2,0,66,48,INK,ow=0); c.restore()
+    return f
+__all__+=['filante','zzz','onde','cartello']
+# ================= altri episodi
+def pagina(k):
+    k.set_source_rgb(*hx('#fdf5e2')); k.paint(); k.set_source_rgb(*hx('#d8e4ee')); k.set_line_width(4)
+    for y in range(470,1440,54): k.move_to(-240,y); k.line_to(1340,y); k.stroke()
+    k.move_to(-120,440); k.line_to(-120,1440); k.set_source_rgb(*hx('#e8a0a0')); k.stroke()
+    for ch,x,y,z,a,col in(('R',30,820,330,-.15,'#e2583c'),('I',250,700,260,.1,'#4fa3b8'),('C',420,860,300,.12,'#f2c14e'),('E',700,740,280,-.1,'#7fae5a'),('T',930,870,320,.14,'#e58aa8'),('A',1170,720,280,-.12,'#7a5aa0')): k.save(); k.translate(x,y); k.rotate(a); text(k,ch,0,0,z,mix(hx(col),(1,1,1),.35),ow=22,font='Lilita One'); k.restore()
+    k.move_to(-260,1060); [k.line_to(i,1060+34*math.sin(i*.008)) for i in range(-260,1341,20)]; k.line_to(1340,1440); k.line_to(-260,1440); k.close_path(); fs(k,hx('#f4e2b8'),6); [(k.save(),k.translate(x,1090),k.rotate(a),rr(k,-90,-26,180,40,18),fs(k,hx('#b8c2c8'),6),ell(k,120,-8,56,40,hx('#b8c2c8'),6),k.restore()) for x,a in((-60,-.2),(1040,.2))]
+def lettere(c,t,x,q):
+    for i in range(12): a=(t*(28+i*3)+i*150)%1700-300; text(c,'zuccherosalefarina'[i],a,520+(i*53)%260+16*math.sin(t*2+i),46,mix(hx('#6a5a4a'),(1,1,1),.3),ow=0,font='Lilita One')
+BGS['pag']=dict(f=pagina,dyn=lettere,mus='LUL')
+def ristor(k):
+    grad(k,'#7a2f3a','#a84a50'); [ (k.rectangle(i,440,46,700),k.set_source_rgba(1,.9,.8,.07),k.fill()) for i in range(-240,1400,92)]
+    rr(k,330,570,440,150,20); fs(k,hx('#2f3a34'),8); text(k,'DA SEBY',550,652,84,hx('#ffde59'),ow=0,font='Lilita One'); text(k,'cucina quasi sicura',550,698,34,(1,1,1),ow=0)
+    for x in(-150,1010): rr(k,x,560,240,300,120); fs(k,hx('#c79a4a'),7); rr(k,x+18,578,204,264,102); k.save(); k.clip_preserve(); grad(k,'#24305c','#5a4a86',560,860); k.restore(); k.set_source_rgb(*INK); k.set_line_width(5); k.stroke(); ell(k,x+150,650,26,26,(1,.95,.75),0)
+    k.rectangle(-300,1080,1800,400); fs(k,hx('#6a3a2a'),6)
+def lampade(c,t,x,q):
+    for X in(-60,290,800,1160): limb(c,[(X,440),(X,560)],5,INK,0); g=C.RadialGradient(X,620,10,X,620,230); g.add_color_stop_rgba(0,1,.85,.45,.5); g.add_color_stop_rgba(1,1,.85,.45,0); c.set_source(g); ell(c,X,620,230,230); c.fill(); c.move_to(X-60,612); c.curve_to(X-50,550,X+50,550,X+60,612); c.close_path(); fs(c,hx('#e8a94a'),6)
+BGS['ris']=dict(f=ristor,dyn=lampade,front=tavolino,mus='VAL')
+def giardino(k):
+    grad(k,'#7fc4ea','#dff2ea',440,1000); ell(k,1150,560,64,64,(1,.95,.65),0)
+    for y,col,a,p in((880,'#a8cf8a',50,.4),(960,'#8fbf6e',40,2.),(1050,'#74a854',26,3.6)): k.move_to(-260,1440); k.line_to(-260,y); [k.line_to(i,y+a*math.sin(i*.006+p)) for i in range(-260,1341,20)]; k.line_to(1340,1440); k.close_path(); fs(k,hx(col),6)
+    for x,h in((-150,330),(1230,360)): limb(k,[(x,1130),(x,1130-h*.5)],34,hx('#9a7048'),10); [ell(k,x+a,1130-h+b,q,q*.9,hx('#5f9a4a'),6) for a,b,q in((-70,60,80),(70,60,80),(0,0,96))]; [ell(k,x+a,1130-h+b,11,11,hx('#f7b8c8'),3) for a,b in((-60,40),(30,-20),(70,70),(-10,60),(-30,-30))]
+    r=random.Random(4); [ell(k,r.uniform(-230,1310),r.uniform(1060,1200),8,8,hx(('#ffffff','#f2c14e','#e58aa8')[i%3]),3) for i in range(60)]
+def nuvole(c,t,x,q):
+    for i in range(4): a=(t*14+i*460)%1900-400; [ell(c,a+u,520+(i%2)*60+v,w,w*.6,(1,1,1),0,a=.92) for u,v,w in((0,0,70),(64,12,50),(-60,14,46))]
+BGS['gia']=dict(f=giardino,dyn=nuvole,mus='TAR')
+def arco(k):
+    giardino(k); 
+    k.arc(540,900,330,math.pi,0); k.set_source_rgb(*INK); k.set_line_width(46); k.stroke(); k.arc(540,900,330,math.pi,0); k.set_source_rgb(1,1,1); k.set_line_width(32); k.stroke(); [ (limb(k,[(x,900),(x,1230)],32,(1,1,1),14)) for x in(210,870)]
+    for i in range(22): g=math.pi+i*math.pi/21; x,y=540+330*math.cos(g),900+330*math.sin(g); [ell(k,x+17*math.cos(j*1.257),y+17*math.sin(j*1.257),13,13,hx(('#f7b8c8','#ffffff','#e2445c')[i%3]),3) for j in range(5)]; ell(k,x,y,9,9,hx('#f2c14e'),2)
+BGS['noz']=dict(f=arco,dyn=nuvole,front=tavolino,mus='VAL')
+def spiaggia(k):
+    grad(k,'#4fb0e0','#cdeef6',440,820); ell(k,1120,560,70,70,(1,.95,.55),0); k.rectangle(-300,800,1800,300); g=C.LinearGradient(0,800,0,1060); g.add_color_stop_rgb(0,*hx('#1f7fb0')); g.add_color_stop_rgb(1,*hx('#5fd0d0')); k.set_source(g); k.fill()
+    k.move_to(-260,1440); k.line_to(-260,1040); [k.line_to(i,1040+16*math.sin(i*.012)) for i in range(-260,1341,20)]; k.line_to(1340,1440); k.close_path(); fs(k,hx('#f2d9a0'),6); r=random.Random(3); [ell(k,r.uniform(-240,1320),r.uniform(1070,1300),3,3,hx('#d0b070'),0) for _ in range(160)]
+    for x,a,b_ in((-120,'#e2583c','#ffffff'),(1180,'#4fa3b8','#fff3dc')):
+        limb(k,[(x,1200),(x,660)],14,(1,1,1),10)
+        for i in range(6): g0,g1=math.pi+i*math.pi/6,math.pi+(i+1)*math.pi/6; k.move_to(x,700); k.line_to(x+220*math.cos(g0),740+150*math.sin(g0)); k.line_to(x+220*math.cos(g1),740+150*math.sin(g1)); k.close_path(); fs(k,hx((a,b_)[i%2]),5)
+def mare_(c,t,x,q):
+    for j in range(4): y=850+j*46; c.move_to(-260,y); [c.line_to(i,y+7*math.sin(i*.03+t*(1.6+j*.3)+j)) for i in range(-260,1341,20)]; c.set_source_rgba(1,1,1,.55); c.set_line_width(5); c.stroke()
+    X=(t*26)%1700-300; c.move_to(X-60,820); c.line_to(X+60,820); c.line_to(X+40,850); c.line_to(X-40,850); c.close_path(); fs(c,(1,1,1),5); c.move_to(X,814); c.line_to(X,720); c.line_to(X+56,806); c.close_path(); fs(c,hx('#e2583c'),5)
+    for i in range(3): a=(t*60+i*520)%1800-350; y=540+i*46+10*math.sin(t*2+i); w=16*math.sin(t*7+i); c.move_to(a-34,y-w); c.curve_to(a-14,y-18,a-6,y-4,a,y); c.curve_to(a+6,y-4,a+14,y-18,a+34,y-w); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()
+def legno(c):
+    c.rectangle(-500,1206,2300,46); fs(c,hx('#c9935a'),7); [ (rr(c,-300+i*230,1252,210,300,6),fs(c,hx(('#b98248','#c08c50')[i%2]),5)) for i in range(8)]
+BGS['spi']=dict(f=spiaggia,dyn=mare_,front=legno,mus='SNK')
+def studio(k):
+    grad(k,'#241a4a','#4a2f78'); [ (k.arc(540,760,q,0,6.3),k.set_source_rgba(1,.85,.4,.13),k.set_line_width(30),k.stroke()) for q in(200,320,440,560,700)]
+    text(k,'MASTER',540,700,120,hx('#ffde59'),ow=26,font='Lilita One'); text(k,'SEBY',540,810,120,(1,1,1),ow=26,font='Lilita One')
+    for x in(-200,1080): rr(k,x,760,200,300,10); fs(k,hx('#3a2f66'),6); [ell(k,x+40+i*60,800+j*60,14,14,hx('#ffde59'),0) for i in range(3) for j in range(4)]
+    k.rectangle(-300,1080,1800,400); fs(k,hx('#2a1f4a'),6)
+def fari(c,t,x,q):
+    for i,X in enumerate((-160,180,540,900,1240)):
+        a=.35*math.sin(t*1.1+i*1.7); c.save(); c.translate(X,440); c.rotate(a); c.move_to(-20,0); c.line_to(20,0); c.line_to(120,760); c.line_to(-120,760); c.close_path(); c.set_source_rgba(*hx(('#ffde59','#6fe0e8','#ff9ab8')[i%3]),.13); c.fill(); rr(c,-34,-20,68,56,10); fs(c,hx('#5a626c'),6); c.restore()
+BGS['stu']=dict(f=studio,dyn=fari,front=banco,mus='TAR')
+def camper(k):
+    k.set_source_rgb(*hx('#f4e6c8')); k.paint(); [ (k.rectangle(-300,y,1800,6),k.set_source_rgba(.6,.4,.2,.18),k.fill()) for y in range(460,1100,60)]
+    k.rectangle(-300,440,1800,130); fs(k,hx('#c98a50'),6); [ (rr(k,-250+i*270,456,250,98,10),fs(k,hx('#dba468'),5),ell(k,-125+i*270,535,9,9,hx('#8a5a2c'),3)) for i in range(6)]
+    rr(k,250,610,580,300,50); fs(k,hx('#e2583c'),8); rr(k,276,636,528,248,34); fs(k,hx('#8fb0c4'),5)
+    rr(k,-180,640,280,190,14); fs(k,hx('#7fae5a'),6); text(k,'CASA',-40,720,52,(1,1,1),ow=12,font='Lilita One'); text(k,'(quasi)',-40,770,36,(1,1,1),ow=9)
+    k.rectangle(930,640,300,20); fs(k,hx('#a8643a'),5); [ (rr(k,950+i*68,640-70-(i%2)*14,52,70+(i%2)*14,8),fs(k,hx(PLN[i]),5)) for i in range(4)]
+    k.rectangle(-300,1040,1800,460); fs(k,hx('#b8794a'),6)
+def finc(c,t,x,q):
+    c.save(); rr(c,276,636,528,248,34); c.clip(); g=C.LinearGradient(0,636,0,884); s_=x.get('sole',0); g.add_color_stop_rgb(0,*hx('#6fc0ea' if s_ else '#54687c')); g.add_color_stop_rgb(1,*hx('#dff2ea' if s_ else '#93a6b2')); c.set_source(g); c.paint()
+    dx=-(t*180*x.get('va',0))%340
+    for i in range(6): X=200+i*170-(dx if x.get('va') else 0); c.move_to(X,900); c.line_to(X+60,720); c.line_to(X+120,900); c.close_path(); fs(c,hx('#4f7f52' if s_ else '#3a5a48'),5)
+    if s_: ell(c,720,700,34,34,(1,.95,.6),0)
+    else:
+        r=random.Random(int(t*20)); [ (c.move_to(X,Y),c.line_to(X-8,Y+34),c.set_source_rgba(1,1,1,.7),c.set_line_width(4),c.stroke()) for X,Y in((r.uniform(270,810),r.uniform(620,880)) for _ in range(40))]
+    c.restore(); rr(c,276,636,528,248,34); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+    for i in range(5): X=-160+i*330; a=.12*math.sin(t*2.2+i)*(1+2*x.get('va',0)); c.save(); c.translate(X,570); c.rotate(a); limb(c,[(0,0),(0,50)],5,hx('#77706a'),3); ell(c,0,74,24,28,hx(('#b8c2c8','#c8743a')[i%2]),5); c.restore()
+BGS['cmp']=dict(f=camper,dyn=finc,mus='TAR')
+def uovo(c,x,y,t,rotto=0,wr=1):
+    c.save(); c.translate(x,y); c.rotate(.02*math.sin(t*2)); 
+    if rotto:
+        for a,b,q,g in((-150,-30,60,.4),(-50,-20,76,-.3),(70,-26,70,.8),(170,-20,50,-.6),(20,-70,50,.2)): c.save(); c.translate(a,b); c.rotate(g); poly(c,[(-q,10),(-q*.6,-q*.5),(0,-q*.3),(q*.5,-q*.6),(q,6),(0,q*.35)]); fs(c,hx('#5a3018'),6); c.restore()
+        c.restore(); return
+    c.move_to(0,-430); c.curve_to(120,-430,190,-250,190,-160); c.curve_to(190,-50,110,0,0,0); c.curve_to(-110,0,-190,-50,-190,-160); c.curve_to(-190,-250,-120,-430,0,-430); c.close_path(); fs(c,hx('#5a3018'),8); c.save(); c.move_to(0,-430); c.curve_to(120,-430,190,-250,190,-160); c.curve_to(190,-50,110,0,0,0); c.curve_to(-110,0,-190,-50,-190,-160); c.curve_to(-190,-250,-120,-430,0,-430); c.close_path(); c.clip()
+    if wr: [ (c.rectangle(-200,-400+i*84,400,46),c.set_source_rgb(*hx(PLN[i])),c.fill()) for i in range(5)]
+    c.restore(); ell(c,-90,-250,18,60,(1,1,1),0,.3,.45); [ (c.move_to(0,-420),c.curve_to(g*40,-520,g*130,-510,g*110,-450),c.curve_to(g*90,-420,g*30,-410,0,-420),c.close_path(),fs(c,hx('#e2445c'),6)) for g in(-1,1)]; ell(c,0,-424,20,20,hx('#e2445c'),6); c.restore()
+OGG['uovo']=uovo
+OGG['lente']=lambda c,x,y,t: lens(c,x,y-90,70)
+OGG['crostr']=lambda c,x,y,t: tart(c,x,y,t)
+def briciole(c,x,y,t): r=random.Random(4); [ell(c,x+r.uniform(-300,300),y-r.uniform(0,26),r.uniform(5,12),r.uniform(4,8),hx('#5a3018'),3) for _ in range(26)]
+OGG['briciole']=briciole
+def menuc(c,x,y,t): c.save(); c.translate(x,y); c.rotate(-.05); rr(c,-90,-240,180,240,8); fs(c,hx('#fff3d6'),7); text(c,'MENÙ',0,-190,44,hx('#c8372d'),ow=0,font='Lilita One'); [text(c,s,0,-146+i*36,25,INK,ow=0) for i,s in enumerate(('involtini','involtini','sorpresa','(involtini)'))]; c.restore()
+OGG['menuc']=menuc
+def tubo(c,x,y,t): limb(c,[(x-90,y-10),(x-90,y-120),(x+60,y-120)],40,hx('#98a4aa'),10); rr(c,x+40,y-150,50,60,8); fs(c,hx('#c8743a'),6); [ell(c,x+110+i*26,y-120+((t*200+i*60)%130),9,14,(.55,.8,.95),4) for i in range(3)]
+OGG['tubo']=tubo
+def tnozze(c,x,y,t,giu=0):
+    if giu:
+        poly(c,[(x-230,y),(x-190,y-70),(x-60,y-50),(x+10,y-110),(x+120,y-60),(x+230,y-30),(x+240,y)]); fs(c,(1,.98,.94),7); [ell(c,x+a,y-b,20,16,hx('#e8b765'),5) for a,b in((-120,30),(60,50),(150,24))]; ell(c,x+190,y-20,14,30,INK,0,1.4); return
+    for w,h,yy in((200,100,0),(140,90,-100),(84,80,-190)): rr(c,x-w,y+yy-h,2*w,h,14); fs(c,(1,.98,.94),7); [ell(c,x-w+14+i*(2*w-28)/7,y+yy-h+4,16,13,hx(('#f7b8c8','#ffffff')[i%2]),4) for i in range(8)]
+    ell(c,x-20,y-306,18,20,hx('#f3c6a3'),4); rr(c,x-34,y-300,28,34,8); fs(c,INK,3); ell(c,x+22,y-306,18,20,hx('#f3c6a3'),4); c.move_to(x+22,y-296); c.line_to(x+46,y-268); c.line_to(x-2,y-268); c.close_path(); fs(c,(1,1,1),4)
+OGG['tnozze']=tnozze
+def castello(c,x,y,t): [ (rr(c,x+a,y-h,w,h,6),fs(c,hx('#e0c080'),6),[(c.rectangle(x+a+i*w/3+4,y-h-18,w/3-10,20),fs(c,hx('#e0c080'),5)) for i in range(3)]) for a,h,w in((-150,110,90),(-60,170,120),(60,110,90))]; rr(c,x-24,y-60,48,60,22); fs(c,hx('#a8804a'),5); limb(c,[(x,y-190),(x,y-260)],6,hx('#8a5a2c'),5); c.move_to(x,y-260); c.line_to(x+60,y-240); c.line_to(x,y-216); c.close_path(); fs(c,hx('#e2583c'),5)
+OGG['castello']=castello
+def granchio(c,x,y,t): a=30*math.sin(t*3); x+=a; ell(c,x,y-34,56,34,hx('#e2583c'),6); [ (limb(c,[(x+k*50,y-30),(x+k*88,y-60-8*math.sin(t*9)),(x+k*76,y-92)],12,hx('#e2583c'),8),ell(c,x+k*78,y-100,20,16,hx('#e2583c'),6),ell(c,x+k*20,y-76,11,13,(1,1,1),4),ell(c,x+k*20,y-76,5,6,INK,0),[limb(c,[(x+k*(30+j*12),y-14),(x+k*(48+j*14),y)],7,hx('#c8432a'),4) for j in range(3)]) for k in(-1,1)]
+OGG['granchio']=granchio
+def coppa(c,x,y,t): rr(c,x-60,y-30,120,30,6); fs(c,hx('#6a4630'),6); rr(c,x-14,y-90,28,62,4); fs(c,hx('#f2c14e'),6); c.move_to(x-80,y-230); c.curve_to(x-76,y-110,x-30,y-84,x,y-84); c.curve_to(x+30,y-84,x+76,y-110,x+80,y-230); c.close_path(); fs(c,hx('#f2c14e'),7); [ (c.arc(x+k*88,y-184,32,0,6.3),c.set_source_rgb(*INK),c.set_line_width(20),c.stroke(),c.arc(x+k*88,y-184,32,0,6.3),c.set_source_rgb(*hx('#f2c14e')),c.set_line_width(10),c.stroke()) for k in(-1,1)]; [star(c,x-60+i*60,y-250-20*math.sin(t*5+i),18,1) for i in range(3)]
+OGG['coppa']=coppa
+def fila(c,x,y,t): 
+    for i in range(6): a=x+i*92; ell(c,a,y-60-6*math.sin(t*3+i),34,38,hx(('#f3c6a3','#c98a5e','#f0bd95')[i%3]),6); rr(c,a-40,y-26,80,90,20); fs(c,hx(PLN[i%5]),6); ell(c,a-10,y-66,4,6,INK,0); ell(c,a+12,y-66,4,6,INK,0); c.move_to(a-34,y-74); c.curve_to(a-30,y-112,a+30,y-112,a+34,y-74); c.close_path(); fs(c,hx(('#3a2418','#c98f3a','#6a6a70')[i%3]),5)
+OGG['fila']=fila
+def collare(c,x,y,t): rr(c,x-90,y-50,180,50,24); fs(c,hx('#6fe0e8'),7); rr(c,x-34,y-60,68,66,12); fs(c,hx('#3a4048'),6); ell(c,x,y-28,16,16,hx('#7fff9a') if int(t*4)%2 else hx('#2f8f4a'),4); text(c,'BAU-PHONE',x,y-72,26,INK,ow=0)
+OGG['collare']=collare
+def tovaglia(c,x,y,t): dish(c,x,y,130)
+def ciambs(c,x,y,t): ring(c,x,y,t)
+def peperoni(c,x,y,t): pass
+def rose(c,x,y,t): [ (limb(c,[(x+a*.3,y-60),(x+a,y-150)],7,hx('#5f9448'),5),[ell(c,x+a+14*math.cos(i*1.257),y-166+14*math.sin(i*1.257),13,13,hx('#e2445c'),4) for i in range(5)]) for a in(-60,-20,20,60)]; c.move_to(x-60,y-90); c.line_to(x+60,y-90); c.line_to(x+24,y); c.line_to(x-24,y); c.close_path(); fs(c,hx('#fff3dc'),6)
+OGG['rose']=rose
+def confetti(c,t,q,dur):
+    r=random.Random(2)
+    for i in range(110): x=r.uniform(0,1920); v=r.uniform(260,460); y=(q*v+r.uniform(-900,200))%1200-60; c.save(); c.translate(x+30*math.sin(q*3+i),y); c.rotate(q*4+i); rr(c,-11,-7,22,14,3); c.set_source_rgb(*hx(PLN[i%5])); c.fill(); c.restore()
+def pioggia(c,t,q,dur): c.set_source_rgba(.2,.28,.4,.25); c.paint()
+__all__+=['confetti']
+def riso(c,x,y,t):
+    r=random.Random(6); ell(c,x,y-34,190,46,(1,1,1),7); c.move_to(x-150,y-40); c.curve_to(x-120,y-150,x+120,y-150,x+150,y-40); c.close_path(); fs(c,hx('#33263f'),7)
+    for i in range(34): u=r.uniform(-1,1); a=x+u*122; h=y-46-r.uniform(0,72)*(1-u*u); rr(c,a-9,h-8,19,16,4); fs(c,hx(('#7fae5a','#f08a3a','#e2445c','#fff3c4','#e58a7a')[i%5]),3)
+OGG['riso']=riso
+def cozze(c,x,y,t):
+    ell(c,x,y-34,190,46,(1,1,1),7); r=random.Random(3)
+    for i in range(16): a=x-110+i*14.5; c.move_to(a-30,y-44); c.curve_to(a-20,y-130-10*(i%3),a+30,y-130,a+26,y-44); c.set_source_rgb(*INK); c.set_line_width(17); c.stroke_preserve(); c.set_source_rgb(*hx('#f3cf6a')); c.set_line_width(10); c.stroke()
+    for i,(a,b) in enumerate(((-90,60),(-30,96),(40,70),(100,58),(6,50))): c.save(); c.translate(x+a,y-b); c.rotate(-.5+i*.3); ell(c,0,0,34,17,hx('#2f3350'),5); ell(c,4,2,19,9,hx('#f08a3a'),3); c.restore()
+    for a,b in((-60,80),(66,100),(-6,112),(76,52)): ell(c,x+a,y-b,15,15,hx('#7fae5a'),4)
+OGG['cozze']=cozze
+def rotol(c,x,y,t):
+    ell(c,x,y-28,180,38,(1,1,1),7)
+    for i,(a,b) in enumerate(((-100,56),(-34,56),(34,56),(100,56),(-66,108),(0,108),(66,108))): ell(c,x+a,y-b,34,32,hx('#fff0cc'),6); ell(c,x+a,y-b,24,22,hx('#f2a0a0'),3); ell(c,x+a,y-b,14,13,(1,1,1),3); ell(c,x+a,y-b,6,6,hx('#7fae5a'),0)
+OGG['rotol']=rotol
+def ombra(c,x,y,t): rr(c,x-70,y-150,140,150,24); fs(c,hx('#4fa3b8'),7); rr(c,x-78,y-176,156,40,16); fs(c,(1,1,1),6); text(c,'FRIGO',x,y-70,36,(1,1,1),ow=8)
+OGG['borsaf']=ombra
+
+def pentola(c,x,y,t):
+    rr(c,x-130,y-46,260,40,8); fs(c,hx('#3a4048'),6); rr(c,x-110,y-150,220,110,18); fs(c,hx('#c8d0d6'),7); [rr(c,x+k*128-18,y-120,36,22,10) or fs(c,hx('#3a4048'),5) for k in(-1,1)]; ell(c,x,y-150,110,20,hx('#f3cf6a'),6); [ell(c,x+a,y-152,16,8,hx('#7fae5a'),3) for a in(-60,-10,46)]
+    for i in range(3): a=x-50+i*50; q=(t*.6+i*.33)%1; c.move_to(a,y-180-q*70); c.curve_to(a+16,y-200-q*70,a-16,y-220-q*70,a,y-240-q*70); c.set_source_rgba(1,1,1,.7*(1-q)); c.set_line_width(9); c.stroke()
+OGG['pentola']=pentola
