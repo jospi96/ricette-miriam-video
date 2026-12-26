@@ -46,7 +46,7 @@ SC=[
 ('d','kit',K3,'TAR',[
  b('M',"Ci sono! Polpette di lenticchie rosse. Niente carne!",M=HAP,it=dict(b=P('bowl_',545,1240,lvl=.7,col2='#e08a4a')),fx=[('ding',0,.5)]),
  b('S',"Geniale! Lenticchie, uovo, pangrattato, Grana...",S=HAP,it=dict(p=P('crumbs',300,1240),g=P('cheese',775,1240)),fx=[('pop',1.6,.5),('pop',2.4,.5)]),
- b('M',"Fermo! Il pangrattato ha il glutine.",M=dict(L=(-190,-430),mood=-.3,brows=(0,.3)),it=dict(p=P('crumbs',300,1240,no=1)),fx=[('buzz',.6,.4)],mus='SNK'),
+ b('M',"Fermo! Nel pangrattato c'è il glutine.",M=dict(L=(-190,-430),mood=-.3,brows=(0,.3)),it=dict(p=P('crumbs',300,1240,no=1)),fx=[('buzz',.6,.4)],mus='SNK'),
  b('M',"E il Grana si fa con il caglio animale. Un vegetariano stretto non lo mangia.",M=dict(L=(-130,-335),R=(190,-430)),it=dict(g=P('cheese',775,1240,no=1)),fx=[('buzz',.6,.4)]),
  b('S',"Anche il formaggio mi tradisce!",S=dict(L=(-60,-690),R=(70,-690),**SADD),M=dict(R=(130,-335),mood=.2,brows=(0,0)),z=(230,940,1.9)),
  b('M',"Allora: pangrattato senza glutine, e niente formaggio.",S=dict(L=(-130,-335),R=(110,-340)),M=OK,it=dict(p=P('crumbs',300,1240,gf=1),g=None),fx=[('pop',.8,.5)],mus='TAR'),
@@ -86,7 +86,7 @@ SC=[
  b('M',"Benvenuti! Accomodatevi!",M=HAP,S=dict(on='bow')),
  b('E',"Ho portato una cosina.",E=dict(mood=.3),it=dict(l=P('lasag',440,1236,big=1)),fx=[('thud',.2,.8)]),
  b('M',"Sono... lasagne?",M=dict(wide=1.3,mood=-.2)),
- b('E',"Ragù, besciamella e pasta fresca. Leggere.",E=dict(brows=(.3,0))),
+ b('E',"Ragù, besciamella e pasta fresca. Leggerissime.",E=dict(brows=(.3,0))),
  b('Z',"Io non posso.",mus=None,Z=SADD,z=(675,985,1.9)),
  b('T',"Io nemmeno.",T=SADD,z=(910,985,1.9)),
  b('S',"Io... nemmeno.",S=dict(sweat=1,**SADD),z=(-10,985,1.9),sp=.92,fx=[('whine',1.1,.3)]),
