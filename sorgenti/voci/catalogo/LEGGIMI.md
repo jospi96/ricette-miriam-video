@@ -40,3 +40,12 @@ python parla.py donna-a "Seby! Stasera cucini tu!" prova.wav
 - `testi.json` contiene ciò che dice ogni campione: serve al modello per imitarlo bene.
 - Per molte battute è meglio caricare il modello una volta sola e ripetere `generate`.
 - `leggero.py` carica il modello in poca memoria: senza, il processo viene chiuso.
+
+## Ultima parola tagliata
+
+VoxCPM2 a volte si ferma prima della fine della frase ("fortu...", "dist..."). `parla.py` lo evita da solo: fa leggere "Va bene." dopo la frase e lo toglie nella pausa (`intera.py`). Chi usa il modello da un altro programma può fare lo stesso:
+
+```
+from intera import con_coda, taglia
+w = taglia(m.generate(text=con_coda(testo), ...), m.tts_model.sample_rate)   # None = pausa non trovata: cambia seme
+```
