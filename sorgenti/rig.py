@@ -1,5 +1,6 @@
 import cairocffi as C, math, random
 INK=(.22,.13,.09)
+PAL_={}
 def hx(h): h=h.lstrip('#'); return tuple(int(h[i:i+2],16)/255 for i in (0,2,4))
 def mix(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def cl(x,a=0.,b=1.): return max(a,min(b,x))
@@ -86,7 +87,7 @@ def seby(c,x,y,s=1.,t=0,face=.35,look=(0,0),m=0,mood=.6,brows=(0,0),blink=None,w
     if blink is None: blink=1. if (t*1.0)%3.7<.11 else 0
     br=math.sin(t*2.4)*3
     c.save(); c.translate(x,y); c.rotate(rot); c.scale(s*flip/ math.sqrt(squash),s*squash)
-    J=hx('#3f618f'); T=hx('#3f9c8f'); sk=mix(SKIN,FLOUR,flour*.55)
+    J=hx('#3f618f'); T=hx(PAL_.get('T','#3f9c8f')); sk=mix(SKIN,FLOUR,flour*.55)
     T=mix(T,FLOUR,flour*.35)
     for k in(-1,1):   # legs, shoes
         limb(c,[(k*48,-310),(k*58,-160),(k*62,-34)],76,J)
@@ -155,7 +156,7 @@ def seby(c,x,y,s=1.,t=0,face=.35,look=(0,0),m=0,mood=.6,brows=(0,0),blink=None,w
 def miriam(c,x,y,s=1.,t=0,face=-.35,look=(0,0),m=0,mood=.7,brows=(0,0),blink=None,wide=1.,L=(-140,-330),R=(140,-330),
            tilt=0,bob=0,lid=0,propL=None,propR=None,point=None,flip=1,chew=0,apron=False,granny=False,tear=0):
     if blink is None: blink=1. if (t+1.3)%3.3<.11 else 0
-    br=math.sin(t*2.1)*3; H=hx('#b9b4b8' if granny else '#6a3d22'); H2=hx('#dcd8dc' if granny else '#8a5530'); sk=SKIN2; CA=hx('#7d5a96' if granny else '#e2683c'); TOP=hx('#fdf1dc'); SK=hx('#3b4a8c')
+    br=math.sin(t*2.1)*3; H=hx(PAL_.get('H','#b9b4b8' if granny else '#6a3d22')); H2=hx(PAL_.get('H2','#dcd8dc' if granny else '#8a5530')); sk=SKIN2; CA=hx(PAL_.get('CA','#7d5a96' if granny else '#e2683c')); TOP=hx('#fdf1dc'); SK=hx(PAL_.get('SK','#3b4a8c'))
     c.save(); c.translate(x,y); c.scale(s*flip,s)
     for k in(-1,1):
         limb(c,[(k*56,-230),(k*56,-36)],62,hx('#46352f'))
