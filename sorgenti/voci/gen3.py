@@ -1,4 +1,4 @@
-from s3 import *; from eps import EPS; import soundfile as sf,os,sys
+from s3 import *; from eps2 import EPS; import soundfile as sf,os,sys
 V=dict(S=6,M=1,E=4); w=int(sys.argv[1])
 for q,(e,d) in enumerate(EPS.items()):
     if q%2!=w: continue

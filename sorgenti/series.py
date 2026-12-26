@@ -64,7 +64,7 @@ def z(c,t,D,T):
     burst(c,t,'#c8483a','#bd3f32',540,800); u=max(.01,back(seg(t,.05,.4))); v=max(.01,back(seg(t,.25,.65)))
     c.save(); c.translate(370,640); c.scale(u,u); photo(c,EPN,0,0,560,-.07+.01*math.sin(t*1.5)); c.restore()
     c.save(); c.translate(790,700); c.scale(v,v); book(c,0,0,560,.06+.012*math.sin(t*1.4),glow=.4); c.restore()
-    text(c,NM[EPN],540,270,66 if len(NM[EPN])<26 else 60,ow=20,a=ease(seg(t,.3,.6)))
+    text(c,NM[EPN],540,270,66 if len(NM[EPN])<26 else min(60,int(1960/len(NM[EPN]))),ow=20,a=ease(seg(t,.3,.6)))
     w=back(seg(t,.4,.8)); y=1960+500*(1-w); hp=8*math.sin(t*6)
     miriam(c,190,y,.72,t,look=(.4,-.4),m=mo(T,t,'z1'),mood=1,R=(150,-600+14*math.sin(t*4)),face=.4,apron=True); seby(c,890,y,.72,t,look=(-.5,-.5),mood=.9,face=-.4); stella(c,540,y+20,.72,t,look=(0,-.8),wag=1,tongue=1,mouth_=.3)
     if EPN=='salmone': hat(c,540,y+20-.72*505,.72)

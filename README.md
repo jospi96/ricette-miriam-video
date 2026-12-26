@@ -2,7 +2,7 @@
 
 Cartoni animati con Miriam, Seby e Stella. Verticali 1080x1920, con sottotitoli.
 
-- `video/`: i 20 episodi della serie
+- `video/`: i 40 episodi della serie
 - `primi-video/`: i 4 video usciti per primi
 - `calendario.json`: date e didascalie
 - `sorgenti/`: il codice che disegna e monta gli episodi
@@ -31,6 +31,26 @@ La colonna Data è l'uscita prevista, sempre alle 18:30.
 | 18 | Impana tutto | Cotoletta in friggitrice ad aria | mercoledì 10/03/2027 | [18_cotoletta.mp4](video/18_cotoletta.mp4) |
 | 19 | Affettato misto | Salame turco senza glutine | sabato 13/03/2027 | [19_salame.mp4](video/19_salame.mp4) |
 | 20 | Arriva la suocera | Pastieri ragusani | mercoledì 17/03/2027 | [20_pastieri.mp4](video/20_pastieri.mp4) |
+| 21 | Come si dice? | Cudduruna senza glutine | sabato 20/03/2027 | [21_cudduruna.mp4](video/21_cudduruna.mp4) |
+| 22 | Lancio della ciambella | Ciambelle fritte | mercoledì 24/03/2027 | [22_ciambelle.mp4](video/22_ciambelle.mp4) |
+| 23 | Caccia alla crostata | Crostata di ricotta e gocce di cioccolato | sabato 27/03/2027 | [23_pasqua.mp4](video/23_pasqua.mp4) |
+| 24 | Chiuse per bene | Ravioline alle mele | sabato 03/04/2027 | [24_ravioline.mp4](video/24_ravioline.mp4) |
+| 25 | Polvere d'oro | Pasta cremosa ceci e zafferano | mercoledì 07/04/2027 | [25_zafferano.mp4](video/25_zafferano.mp4) |
+| 26 | I fagioli magici | Polpettone di fagioli | sabato 10/04/2027 | [26_fagioli.mp4](video/26_fagioli.mp4) |
+| 27 | Quattro quattro | Torta allo yogurt cremosa | sabato 17/04/2027 | [27_yogurt.mp4](video/27_yogurt.mp4) |
+| 28 | Il pescatore | Pasta zucchine e cozze | mercoledì 21/04/2027 | [28_cozze.mp4](video/28_cozze.mp4) |
+| 29 | Il picnic perfetto | Rotolini di pancarrè | sabato 24/04/2027 | [29_picnic.mp4](video/29_picnic.mp4) |
+| 30 | Le formine | Biscotti alla margarina | sabato 01/05/2027 | [30_biscotti.mp4](video/30_biscotti.mp4) |
+| 31 | Auguri mamma! | Ciambellone bicolore | sabato 08/05/2027 | [31_mamma.mp4](video/31_mamma.mp4) |
+| 32 | Strizzare bene | Polpette di zucchine | mercoledì 12/05/2027 | [32_zucchine.mp4](video/32_zucchine.mp4) |
+| 33 | Mixer acceso! | Crema di melanzane | sabato 15/05/2027 | [33_mixer.mp4](video/33_mixer.mp4) |
+| 34 | Bianco o nero? | Crostata bicolore | sabato 22/05/2027 | [34_indeciso.mp4](video/34_indeciso.mp4) |
+| 35 | E rotola via! | Rotolo alla ricotta | sabato 29/05/2027 | [35_rotolo.mp4](video/35_rotolo.mp4) |
+| 36 | Doppia panatura | Cotolette di melanzane in friggitrice ad aria | sabato 05/06/2027 | [36_panatura.mp4](video/36_panatura.mp4) |
+| 37 | Il riso nero | Insalata fredda di riso venere | sabato 12/06/2027 | [37_venere.mp4](video/37_venere.mp4) |
+| 38 | Il dottor stella | Verdure ammollicate in friggitrice ad aria | sabato 19/06/2027 | [38_dottore.mp4](video/38_dottore.mp4) |
+| 39 | Abbiamo un gatto? | Pasta melanzane, tonno e pomodorini secchi | sabato 26/06/2027 | [39_gatto.mp4](video/39_gatto.mp4) |
+| 40 | Oggi cucino io | Involtini di pollo in friggitrice ad aria | mercoledì 30/06/2027 | [40_finale.mp4](video/40_finale.mp4) |
 
 ## Didascalie
 
@@ -310,6 +330,286 @@ Pasqua, i pastieri e il giudice più severo di tutti: la suocera.
 🐣 Pastieri ragusani: https://lericettedimiriam.altervista.org/pastieri-ragusani/
 
 #pasqua #cucinasiciliana #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 21. Come si dice?
+
+```
+Buonissimi da mangiare, difficilissimi da ordinare. Soprattutto per Seby.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🫓 Cudduruna senza glutine: https://lericettedimiriam.altervista.org/cudduruna-senza-glutine/
+
+#cudduruna #cucinasiciliana #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 22. Lancio della ciambella
+
+```
+Sport in casa: vince chi centra l'orecchio di Stella.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🍩 Ciambelle fritte: https://lericettedimiriam.altervista.org/ciambelle-fritte/
+
+#ciambelle #dolcifritti #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 23. Caccia alla crostata
+
+```
+Per Pasqua Seby ha nascosto la crostata. Così bene che non la trova più nemmeno lui.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🐰 Crostata di ricotta e gocce di cioccolato: https://lericettedimiriam.altervista.org/crostata-di-ricotta-e-gocce-di-cioccolato/
+
+#pasqua #crostata #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 24. Chiuse per bene
+
+```
+«Chiudile bene.» Seby ha preso l'indicazione molto sul serio.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🍏 Ravioline alle mele: https://lericettedimiriam.altervista.org/ravioline-alle-mele/
+
+#mele #dolcifattiincasa #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 25. Polvere d'oro
+
+```
+Una bustina di zafferano, una guardia del corpo e uno starnuto di troppo.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+✨ Pasta cremosa ceci e zafferano: https://lericettedimiriam.altervista.org/pasta-cremosa-ceci-e-zafferano/
+
+#zafferano #ceci #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 26. I fagioli magici
+
+```
+Seby ha piantato i fagioli in scatola. Adesso aspetta il castello.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🌱 Polpettone di fagioli: https://lericettedimiriam.altervista.org/polpettone-di-fagioli/
+
+#fagioli #vegetariano #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 27. Quattro quattro
+
+```
+La torta più facile da ricordare. Per tutti, tranne uno.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+4️⃣ Torta allo yogurt cremosa: https://lericettedimiriam.altervista.org/torta-allo-yogurt-cremosa/
+
+#tortaalloyogurt #dolcifacili #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 28. Il pescatore
+
+```
+Seby è andato a pesca. Nel freezer.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🎣 Pasta zucchine e cozze: https://lericettedimiriam.altervista.org/pasta-zucchine-e-cozze/
+
+#cozze #pastaconlezucchine #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 29. Il picnic perfetto
+
+```
+Per il picnic Seby ha portato tutto. Tutto tranne una cosa.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🧺 Rotolini di pancarrè: https://lericettedimiriam.altervista.org/rotolini-di-pancarre/
+
+#picnic #ricetteveloci #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 30. Le formine
+
+```
+Seby ha fatto i biscotti a forma di famiglia. Con risultati discutibili.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🍪 Biscotti alla margarina: https://lericettedimiriam.altervista.org/biscotti-alla-margarina/
+
+#biscotti #merenda #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 31. Auguri mamma!
+
+```
+Festa della mamma: Seby ha preparato il ciambellone. O almeno, così dice.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+💐 Ciambellone bicolore: https://lericettedimiriam.altervista.org/ciambellone-bicolore/
+
+#festadellamamma #ciambellone #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 32. Strizzare bene
+
+```
+«Strizza bene le zucchine.» Seby ha allagato la cucina.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+💦 Polpette di zucchine: https://lericettedimiriam.altervista.org/polpette-di-zucchine/
+
+#zucchine #friggitriceadaria #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 33. Mixer acceso!
+
+```
+Il mixer si accende dentro la ciotola. Dentro. Non fuori.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🌀 Crema di melanzane: https://lericettedimiriam.altervista.org/crema-di-melanzane/
+
+#melanzane #ricettefacili #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 34. Bianco o nero?
+
+```
+La scelta più difficile della vita di Seby. Ci ha messo un po'.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+⚖️ Crostata bicolore: https://lericettedimiriam.altervista.org/crostata-bicolore/
+
+#crostata #cremapasticcera #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 35. E rotola via!
+
+```
+Un rotolo alla ricotta in fuga. Per fortuna in porta c'è Stella.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+⚽ Rotolo alla ricotta: https://lericettedimiriam.altervista.org/rotolo-alla-ricotta/
+
+#ricotta #dolcifattiincasa #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 36. Doppia panatura
+
+```
+Doppia panatura? Seby punta al record del mondo.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🏐 Cotolette di melanzane in friggitrice ad aria: https://lericettedimiriam.altervista.org/cotolette-di-melanzane-in-friggitrice-ad-aria/
+
+#melanzane #friggitriceadaria #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 37. Il riso nero
+
+```
+Seby pensa che Miriam abbia bruciato il riso. E fa una cosa bellissima.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🖤 Insalata fredda di riso venere: https://lericettedimiriam.altervista.org/insalata-fredda-di-riso-venere/
+
+#risovenere #ricetteestive #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 38. Il dottor stella
+
+```
+Seby non può mangiare verdure. Lo dice il suo medico, che ha quattro zampe.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🩺 Verdure ammollicate in friggitrice ad aria: https://lericettedimiriam.altervista.org/verdure-ammollicate-nella-friggitrice-ad-aria/
+
+#verdure #friggitriceadaria #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 39. Abbiamo un gatto?
+
+```
+C'è il tonno a cena. E in cucina è apparso un gatto un po' strano.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+🐱 Pasta melanzane, tonno e pomodorini secchi: https://lericettedimiriam.altervista.org/pasta-melanzane-tonno-e-pomodorini-secchi/
+
+#tonno #primipiatti #lericettedimiriam
+
+Animazione e voci create con l'IA
+```
+
+### 40. Oggi cucino io
+
+```
+Quaranta episodi dopo, Seby cucina da solo. Trattenete il fiato.
+
+📖 Questa e altre 60 ricette sono nel libro "Le ricette di Miriam", su Amazon: https://amzn.eu/d/037oww7X
+
+👨‍🍳 Involtini di pollo in friggitrice ad aria: https://lericettedimiriam.altervista.org/involtini-di-pollo-in-friggitrice-ad-aria/
+
+#pollo #friggitriceadaria #lericettedimiriam
 
 Animazione e voci create con l'IA
 ```

@@ -1,7 +1,7 @@
 """beat-driven episode engine:  python3 ep.py <name> sheet|render|audio"""
 import sys; EP_=sys.argv[1]; MODE=sys.argv[2]
 sys.argv=['x','salmone','none']
-import film; import series; from series import *; import props3; from props3 import *; from eps import EPS
+import film; import series; from series import *; import props3; from props3 import *; from eps2 import EPS
 bubble=series.bubble; E=EPS[EP_]; SHN={'o':0,'k':1,'f':2}; VO='/home/claude/corto/voice/'
 AU={}; LN={}
 for sh in E['shots']:
@@ -53,9 +53,12 @@ def cur(n,t):
     if i==0: return i,q,{w:dict(v) for w,v in s.items()},{k:(v,99) for k,v in it.items()}
     p,pi=ST[n][i-1]; u=ease(q/.28); o={w:{k:tw(p[w].get(k,v),v,u) for k,v in s[w].items()} for w in s}; I={}
     for k,v in it.items():
-        if k in pi and pi[k][0]==v[0]: a=pi[k]; w=ease(q/(.75 if abs(a[2]-v[2])>300 else .35)); I[k]=((v[0],tw(a[1],v[1],w),tw(a[2],v[2],w),{z:tw(a[3].get(z,y),y,w) for z,y in v[3].items()}),99)
+        if k in pi and pi[k][0]==v[0]: a=pi[k]; w=ease(q/(.75 if abs(a[2]-v[2])>300 else 1.0 if abs(a[1]-v[1])>300 else .35)); I[k]=((v[0],tw(a[1],v[1],w),tw(a[2],v[2],w),{z:tw(a[3].get(z,y),y,w) for z,y in v[3].items()}),99)
         else: I[k]=(v,q)
     return i,q,o,I
+def wrap2(s):
+    if len(s)<22: return [s]
+    w=s.split(); n=min(range(1,len(w)),key=lambda q:abs(len(' '.join(w[:q]))-len(' '.join(w[q:])))); return [' '.join(w[:n]),' '.join(w[n:])]
 def shot(n):
     bgk=[s for s in E['shots'] if s[0]==n][0][1]
     def f(c,t,D,T):
@@ -64,8 +67,8 @@ def shot(n):
         else: cam(c,540,985,1.03,(9*max(0,1-q/.5) if x.get('shake') else 0),t)
         nt=bgk=='kbn'
         if Z:
-            for g in(-1,1): c.save(); c.translate(0 if g<0 else 2*W,0); c.scale(-1,1); bg(c,bgk,(lambda k:kback(k,True)) if nt else kback); c.restore()
-        bg(c,bgk,(lambda k:kback(k,True)) if nt else kback)
+            for g in(-1,1): c.save(); c.translate(0 if g<0 else 2*W,0); c.scale(-1,1); bg(c,bgk,(lambda k:kback(k,True)) if nt else (terrace if bgk=='ter' else kback)); c.restore()
+        bg(c,bgk,(lambda k:kback(k,True)) if nt else (terrace if bgk=='ter' else kback))
         if nt: c.set_source_rgba(.12,.14,.35,.24); c.rectangle(-1100,-200,3300,2400); c.fill()
         tk=x['w']; m=mo(T,t,key) if key in T else 0; nod=x.get('nod')
         S=s['S']; dx,dy=S.pop('dx'),S.pop('dy'); on=S.pop('on',None); ch=S.pop('chew',0); ck=S.pop('cheek',0); stir=S.pop('stir',0); spin=S.pop('spin',0); diz=S.pop('dizzy',0); S.pop('look2',0)
@@ -98,13 +101,13 @@ def shot(n):
             u=max(.02,back(age/.3)) if age<.3 else 1
             c.save(); c.translate(v[1],v[2]); c.scale(u,u); v[0].startswith('_') or getattr(props3,v[0])(c,0,0,t,**v[3]); c.restore()
         if stir>.5: c.save(); c.translate(XS+.98*S['R'][0],Y0+.98*S['R'][1]); limb(c,[(0,-20),(14,96)],13,hx('#b98552'),9); ell(c,18,116,25,18,hx('#c99a62'),6); hand(c,0,0,SKIN,.2); c.restore()
-        C_=[(g,h,r[0]+w) for r in BT[n] for (g,h,w) in r[3].get('chip',[])]; C_ and tk!='D' and not x.get('big') and chip(c,t,C_)
+        C_=[(g,h,r[0]+w) for r in BT[n] for (g,h,w) in r[3].get('chip',[])]; C_=[q for q in C_ if t>=q[2]][-5:]; C_ and tk!='D' and not x.get('big') and chip(c,t,C_)
         if x.get('big'): B_=x['big']; big(c,B_[0],B_[1],B_[2],B_[3],seg(q,.05,.25)*(1 if q<dur-.05 else 0),(1,1,1) if 'dopo' in B_[0] else hx('#ffde59'))
-        if tk=='D': bubble(c,620,470,[x['x']] if len(x['x'])<24 else x['x'].split(', ',1),seg(q,.1,.32),(XD-20,820),74)
+        if tk=='D': bubble(c,620,470,wrap2(x['x']),seg(q,.1,.32),(XD-20,820),74)
     return f
 def ttl2(c,t,D,T):
     a,b_,k1,k2=E['title']; burst(c,t,k1,k2); u=back(seg(t,.35,.75)); u=max(u,0)
-    seby(c,250,2240-520*u,.98,t,look=(.6,-.3),mood=.9,wide=1.1); miriam(c,560,2250-520*u,.98,t,look=(0,-.4),mood=.9,apron=True); stella(c,875,2250-520*u,1.05,t,look=(-.7,-.3),wag=1,tongue=1,mouth_=.3)
+    seby(c,250,2240-520*u,.98,t,look=(.6,-.3),mood=.9,wide=1.1); miriam(c,560,2250-520*u,.98,t,look=(0,-.4),mood=.9,apron=True); stella(c,875,2250-520*u,1.05,t,look=(-.7,-.3),wag=1,tongue=1,mouth_=.3) if EP_ not in('mamma','pastieri') else miriam(c,880,2250-520*u,.98,t,look=(-.7,0),granny=True,mood=.2)
     if EP_=='pastieri': pass
     for i,(s_,y) in enumerate(((a,400),(b_,590)) if b_ else ((a,490),)):
         sz=min(220,int(1500/max(4,len(s_)))+10); sz=min(sz,int(960/(len(s_)*.56))); k=back(seg(t,.05+i*.18,.32+i*.18))
@@ -137,7 +140,7 @@ elif MODE=='audio':
             if 'mus' in x and x['mus']!=mu:
                 if mu and st+a>m0+.3: play(TH[mu][0],m0,st+a,TH[mu][2],TH[mu][1])
                 mu=x['mus']; m0=st+a
-            elif x.get('mus','')=='' and mu is None and x['w']!='-': mu='TAR' if sh[1]=='kb' else 'LUL'; m0=st+a+.4
+            elif x.get('mus','')=='' and mu is None and x['w']!='-': mu='LUL' if sh[1]=='kbn' else 'TAR'; m0=st+a+.4
             for (s_,o,g) in x.get('fx',[]): F(SFX[s_](),st+a+o,g*.9)
             if x['w']=='D': F(pop(),st+a+.1,.45,.4)
             for (_,_,o) in x.get('chip',[]): F(pop(),st+a+o,.3,-.4)

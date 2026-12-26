@@ -9,7 +9,7 @@ def cloth(c,x,y,w,h,seed=4):
     c.save(); c.rectangle(x,y,w,h); c.set_source_rgb(*hx('#c23a2e')); c.fill_preserve(); c.clip(); r=random.Random(seed)
     for i in range(int(w*h/16000)):
         a,b=x+r.random()*w,y+r.random()*h; q=r.uniform(.7,1.3); k=r.random()
-        if 1385<b<1690 and 110<a<970: continue
+        if 1335<b<1690 and 110<a<970: continue
         if k<.55:
             for j in range(5): ell(c,a+15*q*math.cos(j*1.257),b+15*q*math.sin(j*1.257),10*q,10*q,(1,.95,.88),0)
             ell(c,a,b,7*q,7*q,hx('#f2b83c'),0)
