@@ -2,7 +2,7 @@
 import sys; MODE=sys.argv[1]; ARG=sys.argv[2:]
 sys.argv=['x','salmone','none']
 import film; import series; from series import *; import props3, rig; from props3 import *; import cen_t; from cen_t import SC,V,END
-VD='/home/claude/corto/voice/C1/'; PW,PH=1920,1080
+VD='/home/claude/corto/voice/C2/'; PW,PH=1920,1080
 COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1)
 rd=lambda k:sf.read(VD+k+'.wav',dtype='float32')[0]
 AU={}
