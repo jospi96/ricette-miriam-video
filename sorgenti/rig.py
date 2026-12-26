@@ -115,11 +115,11 @@ def seby(c,x,y,s=1.,t=0,face=.35,look=(0,0),m=0,mood=.6,brows=(0,0),blink=None,w
     c.save(); poly(c,hd); c.clip()
     ell(c,128,20,54,170,mix(sk,(.75,.35,.2),.5),0,a=.28)
     # beard: soft fill + stubble
-    B=mix(hx('#6b4a35'),FLOUR,flour*.7)
+    NB=PAL_.get('nobeard'); B=mix(hx(PAL_.get('B','#6b4a35')),FLOUR,flour*.7)
     c.move_to(-140,20); c.curve_to(-96,52,-88,74,-62+f,58); c.curve_to(-40+f,38,40+f,38,62+f,58); c.curve_to(88,74,96,52,140,20); c.line_to(140,160); c.line_to(-140,160); c.close_path()
-    c.set_source_rgba(*B,.5); c.fill()
+    c.set_source_rgba(*B,0 if NB else .5); c.fill()
     r=random.Random(5); c.set_source_rgba(*mix(B,INK,.4),.75); c.set_line_width(3.2)
-    for i in range(130):
+    for i in range(0 if NB else 130):
         px,py=r.uniform(-120,120),r.uniform(48,132)
         if abs(px-f)<62 and py<98 : continue
         if abs(px)<62 and py<58: continue
