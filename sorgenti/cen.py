@@ -2,7 +2,7 @@
 import sys; MODE=sys.argv[1]; ARG=sys.argv[2:]
 sys.argv=['x','salmone','none']
 import film; import series; from series import *; import props3, rig; from props3 import *; import cen_t; from cen_t import SC,V,END
-VD='/home/claude/corto/voice/C3/'; PW,PH=1920,1080
+VD='/home/claude/corto/voice/C5/'; PW,PH=1920,1080
 COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1)
 rd=lambda k:sf.read(VD+k+'.wav',dtype='float32')[0]
 AU={}
@@ -378,4 +378,4 @@ if MODE=='audio':
         if mu and en>m0+.3: play(TH[mu][0],m0,en,TH[mu][2],TH[mu][1])
     a=S('ttl'); play(TAR,a,a+3.2,1.05); F(whoosh(),a-.12,.8); F(thud(),a+.1,.8); F(thud(),a+.3,.8); F(bark(),a+1.5,.45); [F(fire(),a+.5+q*.5,.35) for q in range(5)]
     a=S('z'); play(TAR,a,TOTAL,1.0); F(whoosh(),a-.1,.7); F(harp(),a+.2,.35); [F(pop(),a+.6+q*.35,.4) for q in range(5)]; F(pop(),A('z','zz',-.5,True),.5); F(bark(),A('z','zz',.8,True),.45); F(bark(1.08),A('z','zz',1.1,True),.45)
-    MIR={f'{n}{j}' for n,_,_,_,L in SC for j,x in enumerate(L) if x['w']=='M'}|{'zz'}; exec(src[l:].replace("add(vo,x*(.16/r),s+a)","add(vo,x*(.16/r)*(1.22 if k in MIR else 1),s+a)").replace("'mix.wav'","O+'mix_C3.wav'"))
+    MIR={f'{n}{j}' for n,_,_,_,L in SC for j,x in enumerate(L) if x['w']=='M'}|{'zz'}; exec(src[l:].replace("add(vo,x*(.16/r),s+a)","add(vo,x*(.16/r)*(1.08 if k in MIR else 1),s+a)").replace("'mix.wav'","O+'mix.wav'"))

@@ -21,4 +21,4 @@ Usa prodotti con la scritta "senza glutine" in etichetta, anche per farine, pang
 #cenone #capodanno #senzaglutine #vegetariano #senzalattosio #lericettedimiriam
 
 Animazione e voci create con l'IA
-Voci: Pocket TTS di Kyutai (CC BY 4.0), con voci dal corpus VCTK (CC BY 4.0)
+Voci: VoxCPM2 (Apache 2.0) e Pocket TTS di Kyutai (CC BY 4.0), con voci dal corpus VCTK (CC BY 4.0)

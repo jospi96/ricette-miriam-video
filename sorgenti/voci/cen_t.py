@@ -51,8 +51,8 @@ SC=[
  b('S',"Anche il formaggio mi tradisce!",S=dict(L=(-60,-690),R=(70,-690),**SADD),M=dict(R=(130,-335),mood=.2,brows=(0,0)),z=(230,940,1.9)),
  b('M',"Allora: pangrattato senza glutine, e niente formaggio.",S=dict(L=(-130,-335),R=(110,-340)),M=OK,it=dict(p=P('crumbs',300,1240,gf=1),g=None),fx=[('pop',.8,.5)],mus='TAR'),
  b('M',"Le lenticchie si controllano a mano: ogni tanto ci scappa un chicco di grano.",M=dict(lid=.3)),
- b('S',"E sull'etichetta cerco sempre la scritta senza glutine.",S=dict(mood=.6,brows=(.2,0),R=(150,-560)),M=OK),
- b('D',"Io le etichette le mastico.",D=dict(tongue=1,mouth_=.3),S=dict(R=(110,-340))),
+ b('M',"E sull'etichetta si cerca sempre la scritta senza glutine.",S=dict(mood=.6,brows=(.2,0)),M=dict(mood=.6,lid=0,brows=(.3,0),R=(150,-520))),
+ b('D',"Io le etichette le mastico.",D=dict(tongue=1,mouth_=.3),M=dict(R=(130,-335))),
 ]),
 ('e','kit',K3,'TAR',[
  b('M',"Adesso le lenticchie in umido, quelle che portano fortuna.",M=HAP,it=dict(p=P('potty',545,1240,col='#8a5a32'),q=P('crumbs',60,1240)),chip=[('300 g','lenticchie',.4)]),
@@ -102,7 +102,7 @@ SC=[
  b('M',"Lenticchie.",M=dict(mood=1,lid=.2)),
  b('-',1.4,E=dict(wide=1.5,mood=-.1),fx=[('tick',.3,.6),('tick',.8,.6)],z=(440,960,2.1)),
  b('E',"Manca un po' di sale.",E=dict(wide=1,mood=-.2,lid=.3)),
- b('E',"Dammene altre tre.",E=dict(mood=.6,lid=0),mus='VAL'),
+ b('E',"Ne prendo altre tre.",E=dict(mood=.6,lid=0),mus='VAL'),
  b('D',"Detto da lei è un applauso.",D=dict(brows=.6)),
 ]),
 ('i','din',dict(S=-30,M=205,E=440,Z=675,T=910,D=1130),None,[
