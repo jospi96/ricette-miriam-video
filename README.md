@@ -11,30 +11,30 @@ La colonna Data è l'uscita prevista, sempre alle 18:30.
 
 | N. | Titolo | Ricetta | Data | File |
 |---|---|---|---|---|
-| 1 | La pizza volante #6db3d6 #5fa5c8 | Pizza senza glutine | sabato 09/01/2027 | [01_pizza.mp4](video/01_pizza.mp4) |
-| 2 | La guardia del corpo #7a6fb0 #6e63a4 | Pollo in friggitrice ad aria | mercoledì 13/01/2027 | [02_pollo.mp4](video/02_pollo.mp4) |
-| 3 | L'impasto ascolta #c99a5b #bd8e50 | Pane senza glutine | sabato 16/01/2027 | [03_pane.mp4](video/03_pane.mp4) |
-| 4 | Testa di zucca #e0893a #d47d30 | Crema di zucca | mercoledì 20/01/2027 | [04_zucca.mp4](video/04_zucca.mp4) |
-| 5 | Il conto non torna #5fa38a #54977e | Polpette di patate | sabato 23/01/2027 | [05_polpette.mp4](video/05_polpette.mp4) |
-| 6 | Chi è norma? #b0507a #a3466e | Pasta alla Norma | mercoledì 27/01/2027 | [06_norma.mp4](video/06_norma.mp4) |
-| 7 | Il buco rubato #4f8fb0 #457f9e | Ciambellone senza glutine | sabato 30/01/2027 | [07_ciambellone.mp4](video/07_ciambellone.mp4) |
-| 8 | Il sonnambulo #3f4f8f #374684 | Brioches facili | mercoledì 03/02/2027 | [08_brioches.mp4](video/08_brioches.mp4) |
-| 9 | Il cane mascherato #c0569e #b34b92 | Graffe | sabato 06/02/2027 | [09_graffe.mp4](video/09_graffe.mp4) |
-| 10 | Mai fermarsi #d9a441 #cc9838 | Risotto zucca e speck | mercoledì 10/02/2027 | [10_risotto.mp4](video/10_risotto.mp4) |
-| 11 | Cena romantica #b8344e #ab2b44 | Mousse ai tre cioccolati | sabato 13/02/2027 | [11_mousse.mp4](video/11_mousse.mp4) |
-| 12 | L'involtino umano #7b9a45 #70903c | Involtini di melanzana | mercoledì 17/02/2027 | [12_involtini.mp4](video/12_involtini.mp4) |
-| 13 | Silenzio in cucina #6d84a8 #61789c | Pan di Spagna | sabato 20/02/2027 | [13_pandispagna.mp4](video/13_pandispagna.mp4) |
-| 14 | Il duello #b5652f #a85a26 | Patate arrosto in friggitrice ad aria | mercoledì 24/02/2027 | [14_arrosto.mp4](video/14_arrosto.mp4) |
-| 15 | Strisce perfette #d1743c #c56932 | Crostata alla ricotta | sabato 27/02/2027 | [15_crostata.mp4](video/15_crostata.mp4) |
-| 16 | Faccia da focaccia #c7903f #ba8436 | Focaccia senza glutine | mercoledì 03/03/2027 | [16_focaccia.mp4](video/16_focaccia.mp4) |
-| 17 | È carne!  #a8443a #9b3a31 | Polpette di lenticchie rosse | sabato 06/03/2027 | [17_lenticchie.mp4](video/17_lenticchie.mp4) |
-| 18 | Impana tutto #d8a03a #cb9431 | Cotoletta in friggitrice ad aria | mercoledì 10/03/2027 | [18_cotoletta.mp4](video/18_cotoletta.mp4) |
-| 19 | Affettato misto #8a4a5c #7e4051 | Salame turco senza glutine | sabato 13/03/2027 | [19_salame.mp4](video/19_salame.mp4) |
-| 20 | Arriva la suocera #6a8f5a #5f844f | Pastieri ragusani | mercoledì 17/03/2027 | [20_pastieri.mp4](video/20_pastieri.mp4) |
+| 1 | La pizza volante | Pizza senza glutine | sabato 09/01/2027 | [01_pizza.mp4](video/01_pizza.mp4) |
+| 2 | La guardia del corpo | Pollo in friggitrice ad aria | mercoledì 13/01/2027 | [02_pollo.mp4](video/02_pollo.mp4) |
+| 3 | L'impasto ascolta | Pane senza glutine | sabato 16/01/2027 | [03_pane.mp4](video/03_pane.mp4) |
+| 4 | Testa di zucca | Crema di zucca | mercoledì 20/01/2027 | [04_zucca.mp4](video/04_zucca.mp4) |
+| 5 | Il conto non torna | Polpette di patate | sabato 23/01/2027 | [05_polpette.mp4](video/05_polpette.mp4) |
+| 6 | Chi è norma? | Pasta alla Norma | mercoledì 27/01/2027 | [06_norma.mp4](video/06_norma.mp4) |
+| 7 | Il buco rubato | Ciambellone senza glutine | sabato 30/01/2027 | [07_ciambellone.mp4](video/07_ciambellone.mp4) |
+| 8 | Il sonnambulo | Brioches facili | mercoledì 03/02/2027 | [08_brioches.mp4](video/08_brioches.mp4) |
+| 9 | Il cane mascherato | Graffe | sabato 06/02/2027 | [09_graffe.mp4](video/09_graffe.mp4) |
+| 10 | Mai fermarsi | Risotto zucca e speck | mercoledì 10/02/2027 | [10_risotto.mp4](video/10_risotto.mp4) |
+| 11 | Cena romantica | Mousse ai tre cioccolati | sabato 13/02/2027 | [11_mousse.mp4](video/11_mousse.mp4) |
+| 12 | L'involtino umano | Involtini di melanzana | mercoledì 17/02/2027 | [12_involtini.mp4](video/12_involtini.mp4) |
+| 13 | Silenzio in cucina | Pan di Spagna | sabato 20/02/2027 | [13_pandispagna.mp4](video/13_pandispagna.mp4) |
+| 14 | Il duello | Patate arrosto in friggitrice ad aria | mercoledì 24/02/2027 | [14_arrosto.mp4](video/14_arrosto.mp4) |
+| 15 | Strisce perfette | Crostata alla ricotta | sabato 27/02/2027 | [15_crostata.mp4](video/15_crostata.mp4) |
+| 16 | Faccia da focaccia | Focaccia senza glutine | mercoledì 03/03/2027 | [16_focaccia.mp4](video/16_focaccia.mp4) |
+| 17 | È carne! | Polpette di lenticchie rosse | sabato 06/03/2027 | [17_lenticchie.mp4](video/17_lenticchie.mp4) |
+| 18 | Impana tutto | Cotoletta in friggitrice ad aria | mercoledì 10/03/2027 | [18_cotoletta.mp4](video/18_cotoletta.mp4) |
+| 19 | Affettato misto | Salame turco senza glutine | sabato 13/03/2027 | [19_salame.mp4](video/19_salame.mp4) |
+| 20 | Arriva la suocera | Pastieri ragusani | mercoledì 17/03/2027 | [20_pastieri.mp4](video/20_pastieri.mp4) |
 
 ## Didascalie
 
-### 1. La pizza volante #6db3d6 #5fa5c8
+### 1. La pizza volante
 
 ```
 Seby ha lanciato la pizza in aria come i veri pizzaioli. Stiamo ancora aspettando che scenda.
@@ -48,7 +48,7 @@ Seby ha lanciato la pizza in aria come i veri pizzaioli. Stiamo ancora aspettand
 Animazione e voci create con l'IA
 ```
 
-### 2. La guardia del corpo #7a6fb0 #6e63a4
+### 2. La guardia del corpo
 
 ```
 Il pollo è al sicuro. Ha assunto una guardia del corpo a quattro zampe.
@@ -62,7 +62,7 @@ Il pollo è al sicuro. Ha assunto una guardia del corpo a quattro zampe.
 Animazione e voci create con l'IA
 ```
 
-### 3. L'impasto ascolta #c99a5b #bd8e50
+### 3. L'impasto ascolta
 
 ```
 Seby parla con l'impasto. La cosa grave è che funziona.
@@ -76,7 +76,7 @@ Seby parla con l'impasto. La cosa grave è che funziona.
 Animazione e voci create con l'IA
 ```
 
-### 4. Testa di zucca #e0893a #d47d30
+### 4. Testa di zucca
 
 ```
 Si è spenta la luce? No, Seby ha solo infilato la testa nella zucca.
@@ -90,7 +90,7 @@ Si è spenta la luce? No, Seby ha solo infilato la testa nella zucca.
 Animazione e voci create con l'IA
 ```
 
-### 5. Il conto non torna #5fa38a #54977e
+### 5. Il conto non torna
 
 ```
 Miriam conta le polpette. Seby le sconta.
@@ -104,7 +104,7 @@ Miriam conta le polpette. Seby le sconta.
 Animazione e voci create con l'IA
 ```
 
-### 6. Chi è norma? #b0507a #a3466e
+### 6. Chi è norma?
 
 ```
 «Stasera c'è la Norma.» E Seby ha subito fatto domande.
@@ -118,7 +118,7 @@ Animazione e voci create con l'IA
 Animazione e voci create con l'IA
 ```
 
-### 7. Il buco rubato #4f8fb0 #457f9e
+### 7. Il buco rubato
 
 ```
 È sparito il pezzo in mezzo al ciambellone. Seby ha aperto un'indagine.
@@ -132,7 +132,7 @@ Animazione e voci create con l'IA
 Animazione e voci create con l'IA
 ```
 
-### 8. Il sonnambulo #3f4f8f #374684
+### 8. Il sonnambulo
 
 ```
 Seby cucina benissimo. Purtroppo, solo quando dorme.
@@ -146,7 +146,7 @@ Seby cucina benissimo. Purtroppo, solo quando dorme.
 Animazione e voci create con l'IA
 ```
 
-### 9. Il cane mascherato #c0569e #b34b92
+### 9. Il cane mascherato
 
 ```
 A Carnevale c'è un cane misterioso in cucina. Seby indaga, e non arriva a nulla.
@@ -160,7 +160,7 @@ A Carnevale c'è un cane misterioso in cucina. Seby indaga, e non arriva a nulla
 Animazione e voci create con l'IA
 ```
 
-### 10. Mai fermarsi #d9a441 #cc9838
+### 10. Mai fermarsi
 
 ```
 «Mescola, e non fermarti mai.» Forse Miriam doveva essere più precisa.
@@ -174,7 +174,7 @@ Animazione e voci create con l'IA
 Animazione e voci create con l'IA
 ```
 
-### 11. Cena romantica #b8344e #ab2b44
+### 11. Cena romantica
 
 ```
 San Valentino a casa nostra: candele, mousse e una dichiarazione d'amore. Al dolce.
@@ -188,7 +188,7 @@ San Valentino a casa nostra: candele, mousse e una dichiarazione d'amore. Al dol
 Animazione e voci create con l'IA
 ```
 
-### 12. L'involtino umano #7b9a45 #70903c
+### 12. L'involtino umano
 
 ```
 Seby ha arrotolato un involtino perfetto. Peccato che dentro ci fosse lui.
@@ -202,7 +202,7 @@ Seby ha arrotolato un involtino perfetto. Peccato che dentro ci fosse lui.
 Animazione e voci create con l'IA
 ```
 
-### 13. Silenzio in cucina #6d84a8 #61789c
+### 13. Silenzio in cucina
 
 ```
 Il pan di Spagna vuole silenzio. Seby ha il singhiozzo.
@@ -216,7 +216,7 @@ Il pan di Spagna vuole silenzio. Seby ha il singhiozzo.
 Animazione e voci create con l'IA
 ```
 
-### 14. Il duello #b5652f #a85a26
+### 14. Il duello
 
 ```
 Chi guarda le patate, perde. La sfida più dura dell'anno.
@@ -230,7 +230,7 @@ Chi guarda le patate, perde. La sfida più dura dell'anno.
 Animazione e voci create con l'IA
 ```
 
-### 15. Strisce perfette #d1743c #c56932
+### 15. Strisce perfette
 
 ```
 Ha chiesto i permessi, ha fatto il progetto. Era una crostata.
@@ -244,7 +244,7 @@ Ha chiesto i permessi, ha fatto il progetto. Era una crostata.
 Animazione e voci create con l'IA
 ```
 
-### 16. Faccia da focaccia #c7903f #ba8436
+### 16. Faccia da focaccia
 
 ```
 I buchi nella focaccia si fanno con le dita. Seby ha trovato un altro modo.
@@ -258,7 +258,7 @@ I buchi nella focaccia si fanno con le dita. Seby ha trovato un altro modo.
 Animazione e voci create con l'IA
 ```
 
-### 17. È carne!  #a8443a #9b3a31
+### 17. È carne!
 
 ```
 Seby è un grande esperto di carne. Più o meno.
@@ -272,7 +272,7 @@ Seby è un grande esperto di carne. Più o meno.
 Animazione e voci create con l'IA
 ```
 
-### 18. Impana tutto #d8a03a #cb9431
+### 18. Impana tutto
 
 ```
 Se a casa non trovate il telefono, controllate nel pangrattato.
@@ -286,7 +286,7 @@ Se a casa non trovate il telefono, controllate nel pangrattato.
 Animazione e voci create con l'IA
 ```
 
-### 19. Affettato misto #8a4a5c #7e4051
+### 19. Affettato misto
 
 ```
 Un salame al cioccolato, un panino e una pessima idea.
@@ -300,7 +300,7 @@ Un salame al cioccolato, un panino e una pessima idea.
 Animazione e voci create con l'IA
 ```
 
-### 20. Arriva la suocera #6a8f5a #5f844f
+### 20. Arriva la suocera
 
 ```
 Pasqua, i pastieri e il giudice più severo di tutti: la suocera.

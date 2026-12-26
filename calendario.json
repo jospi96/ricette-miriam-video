@@ -2,7 +2,7 @@
  {
   "n": 1,
   "id": "pizza",
-  "titolo": "LA PIZZA VOLANTE #6db3d6 #5fa5c8",
+  "titolo": "LA PIZZA VOLANTE",
   "ricetta": "Pizza senza glutine",
   "file": "video/01_pizza.mp4",
   "data": "2027-01-09T18:30:00+01:00",
@@ -12,7 +12,7 @@
  {
   "n": 2,
   "id": "pollo",
-  "titolo": "LA GUARDIA DEL CORPO #7a6fb0 #6e63a4",
+  "titolo": "LA GUARDIA DEL CORPO",
   "ricetta": "Pollo in friggitrice ad aria",
   "file": "video/02_pollo.mp4",
   "data": "2027-01-13T18:30:00+01:00",
@@ -22,7 +22,7 @@
  {
   "n": 3,
   "id": "pane",
-  "titolo": "L'IMPASTO ASCOLTA #c99a5b #bd8e50",
+  "titolo": "L'IMPASTO ASCOLTA",
   "ricetta": "Pane senza glutine",
   "file": "video/03_pane.mp4",
   "data": "2027-01-16T18:30:00+01:00",
@@ -32,7 +32,7 @@
  {
   "n": 4,
   "id": "zucca",
-  "titolo": "TESTA DI ZUCCA #e0893a #d47d30",
+  "titolo": "TESTA DI ZUCCA",
   "ricetta": "Crema di zucca",
   "file": "video/04_zucca.mp4",
   "data": "2027-01-20T18:30:00+01:00",
@@ -42,7 +42,7 @@
  {
   "n": 5,
   "id": "polpette",
-  "titolo": "IL CONTO NON TORNA #5fa38a #54977e",
+  "titolo": "IL CONTO NON TORNA",
   "ricetta": "Polpette di patate",
   "file": "video/05_polpette.mp4",
   "data": "2027-01-23T18:30:00+01:00",
@@ -52,7 +52,7 @@
  {
   "n": 6,
   "id": "norma",
-  "titolo": "CHI È NORMA? #b0507a #a3466e",
+  "titolo": "CHI È NORMA?",
   "ricetta": "Pasta alla Norma",
   "file": "video/06_norma.mp4",
   "data": "2027-01-27T18:30:00+01:00",
@@ -62,7 +62,7 @@
  {
   "n": 7,
   "id": "ciambellone",
-  "titolo": "IL BUCO RUBATO #4f8fb0 #457f9e",
+  "titolo": "IL BUCO RUBATO",
   "ricetta": "Ciambellone senza glutine",
   "file": "video/07_ciambellone.mp4",
   "data": "2027-01-30T18:30:00+01:00",
@@ -72,7 +72,7 @@
  {
   "n": 8,
   "id": "brioches",
-  "titolo": "IL SONNAMBULO #3f4f8f #374684",
+  "titolo": "IL SONNAMBULO",
   "ricetta": "Brioches facili",
   "file": "video/08_brioches.mp4",
   "data": "2027-02-03T18:30:00+01:00",
@@ -82,7 +82,7 @@
  {
   "n": 9,
   "id": "graffe",
-  "titolo": "IL CANE MASCHERATO #c0569e #b34b92",
+  "titolo": "IL CANE MASCHERATO",
   "ricetta": "Graffe",
   "file": "video/09_graffe.mp4",
   "data": "2027-02-06T18:30:00+01:00",
@@ -92,7 +92,7 @@
  {
   "n": 10,
   "id": "risotto",
-  "titolo": "MAI FERMARSI #d9a441 #cc9838",
+  "titolo": "MAI FERMARSI",
   "ricetta": "Risotto zucca e speck",
   "file": "video/10_risotto.mp4",
   "data": "2027-02-10T18:30:00+01:00",
@@ -102,7 +102,7 @@
  {
   "n": 11,
   "id": "mousse",
-  "titolo": "CENA ROMANTICA #b8344e #ab2b44",
+  "titolo": "CENA ROMANTICA",
   "ricetta": "Mousse ai tre cioccolati",
   "file": "video/11_mousse.mp4",
   "data": "2027-02-13T18:30:00+01:00",
@@ -112,7 +112,7 @@
  {
   "n": 12,
   "id": "involtini",
-  "titolo": "L'INVOLTINO UMANO #7b9a45 #70903c",
+  "titolo": "L'INVOLTINO UMANO",
   "ricetta": "Involtini di melanzana",
   "file": "video/12_involtini.mp4",
   "data": "2027-02-17T18:30:00+01:00",
@@ -122,7 +122,7 @@
  {
   "n": 13,
   "id": "pandispagna",
-  "titolo": "SILENZIO IN CUCINA #6d84a8 #61789c",
+  "titolo": "SILENZIO IN CUCINA",
   "ricetta": "Pan di Spagna",
   "file": "video/13_pandispagna.mp4",
   "data": "2027-02-20T18:30:00+01:00",
@@ -132,7 +132,7 @@
  {
   "n": 14,
   "id": "arrosto",
-  "titolo": "IL DUELLO #b5652f #a85a26",
+  "titolo": "IL DUELLO",
   "ricetta": "Patate arrosto in friggitrice ad aria",
   "file": "video/14_arrosto.mp4",
   "data": "2027-02-24T18:30:00+01:00",
@@ -142,7 +142,7 @@
  {
   "n": 15,
   "id": "crostata",
-  "titolo": "STRISCE PERFETTE #d1743c #c56932",
+  "titolo": "STRISCE PERFETTE",
   "ricetta": "Crostata alla ricotta",
   "file": "video/15_crostata.mp4",
   "data": "2027-02-27T18:30:00+01:00",
@@ -152,7 +152,7 @@
  {
   "n": 16,
   "id": "focaccia",
-  "titolo": "FACCIA DA FOCACCIA #c7903f #ba8436",
+  "titolo": "FACCIA DA FOCACCIA",
   "ricetta": "Focaccia senza glutine",
   "file": "video/16_focaccia.mp4",
   "data": "2027-03-03T18:30:00+01:00",
@@ -162,7 +162,7 @@
  {
   "n": 17,
   "id": "lenticchie",
-  "titolo": "È CARNE!  #a8443a #9b3a31",
+  "titolo": "È CARNE!",
   "ricetta": "Polpette di lenticchie rosse",
   "file": "video/17_lenticchie.mp4",
   "data": "2027-03-06T18:30:00+01:00",
@@ -172,7 +172,7 @@
  {
   "n": 18,
   "id": "cotoletta",
-  "titolo": "IMPANA TUTTO #d8a03a #cb9431",
+  "titolo": "IMPANA TUTTO",
   "ricetta": "Cotoletta in friggitrice ad aria",
   "file": "video/18_cotoletta.mp4",
   "data": "2027-03-10T18:30:00+01:00",
@@ -182,7 +182,7 @@
  {
   "n": 19,
   "id": "salame",
-  "titolo": "AFFETTATO MISTO #8a4a5c #7e4051",
+  "titolo": "AFFETTATO MISTO",
   "ricetta": "Salame turco senza glutine",
   "file": "video/19_salame.mp4",
   "data": "2027-03-13T18:30:00+01:00",
@@ -192,7 +192,7 @@
  {
   "n": 20,
   "id": "pastieri",
-  "titolo": "ARRIVA LA SUOCERA #6a8f5a #5f844f",
+  "titolo": "ARRIVA LA SUOCERA",
   "ricetta": "Pastieri ragusani",
   "file": "video/20_pastieri.mp4",
   "data": "2027-03-17T18:30:00+01:00",
