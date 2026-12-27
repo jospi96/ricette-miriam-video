@@ -524,3 +524,205 @@ def pentola(c,x,y,t):
     rr(c,x-130,y-46,260,40,8); fs(c,hx('#3a4048'),6); rr(c,x-110,y-150,220,110,18); fs(c,hx('#c8d0d6'),7); [rr(c,x+k*128-18,y-120,36,22,10) or fs(c,hx('#3a4048'),5) for k in(-1,1)]; ell(c,x,y-150,110,20,hx('#f3cf6a'),6); [ell(c,x+a,y-152,16,8,hx('#7fae5a'),3) for a in(-60,-10,46)]
     for i in range(3): a=x-50+i*50; q=(t*.6+i*.33)%1; c.move_to(a,y-180-q*70); c.curve_to(a+16,y-200-q*70,a-16,y-220-q*70,a,y-240-q*70); c.set_source_rgba(1,1,1,.7*(1-q)); c.set_line_width(9); c.stroke()
 OGG['pentola']=pentola
+# ================= i ladri di ricette
+def stanza(w1,w2,mob,num,tile):
+    def f(k):
+        grad(k,w1,w2); [(k.rectangle(i,440,40,640),k.set_source_rgba(1,1,1,.10),k.fill()) for i in range(-240,1400,80)]
+        k.rectangle(-300,860,1800,230); fs(k,hx(tile),5); [(k.move_to(x,860),k.line_to(x,1090),k.set_source_rgba(1,1,1,.55),k.set_line_width(5),k.stroke()) for x in range(-300,1500,76)]; [(k.move_to(-300,y),k.line_to(1500,y),k.set_source_rgba(1,1,1,.55),k.set_line_width(5),k.stroke()) for y in (936,1012)]
+        for x in(-200,960): rr(k,x,560,330,190,14); fs(k,hx(mob),7); k.move_to(x+165,560); k.line_to(x+165,750); k.set_source_rgb(*INK); k.set_line_width(5); k.stroke(); [ell(k,x+165+g*22,665,9,9,hx('#f2c14e'),4) for g in(-1,1)]
+        rr(k,330,540,400,240,16); fs(k,hx('#fffaf0'),7); k.save(); rr(k,352,562,356,196,8); k.clip(); grad(k,'#8fd0f0','#e6f5fa',560,760); ell(k,640,610,34,34,(1,.93,.6),0); [(k.rectangle(352+i*62,700-(i%3)*26,58,120),k.set_source_rgb(*hx(('#c98a5a','#e0b080','#b8765a')[i%3])),k.fill()) for i in range(6)]; k.restore(); k.move_to(530,560); k.line_to(530,760); k.set_source_rgb(*hx('#fffaf0')); k.set_line_width(12); k.stroke()
+        for g in(-1,1): k.move_to(530+g*220,528); k.curve_to(530+g*210,640,530+g*170,700,530+g*216,790); k.line_to(530+g*250,790); k.line_to(530+g*250,528); k.close_path(); fs(k,hx(mob),6)
+        k.rectangle(-300,1090,1800,400); fs(k,hx('#9a6a44'),6)
+    return f
+def cartpiano(n):
+    def f(c,t,x,q): pass
+    return f
+BGS['pi1']=dict(f=stanza('#cfe0b0','#e8efcf','#7a9a5a',1,'#8fb07a'),mus='SNK')
+BGS['pi2']=dict(f=stanza('#f2c4d0','#fbe2e6','#b8607a',2,'#e09ab0'),mus='SNK')
+BGS['pi3']=dict(f=stanza('#f6d98a','#fdf0c4','#c4762f',3,'#e8b050'),mus='TAR')
+def scale_(k):
+    grad(k,'#c8b8a4','#e6dccb'); k.rectangle(-300,900,1800,190); fs(k,hx('#a4886c'),5)
+    for i in range(9): x=560+i*92; y=1080-i*66; k.rectangle(x,y,1000,70); fs(k,hx(('#d8cbb8','#cbbca6')[i%2]),5)
+    k.move_to(560,860); k.line_to(1300,330); k.set_source_rgb(*INK); k.set_line_width(26); k.stroke(); k.move_to(560,860); k.line_to(1300,330); k.set_source_rgb(*hx('#7a4a2c')); k.set_line_width(14); k.stroke(); [limb(k,[(600+i*92,840-i*66),(600+i*92,1040-i*66)],9,hx('#5a626c'),5) for i in range(8)]
+    for x,col,n in((-170,'#7a9a5a','INT. 3'),(200,'#b8607a','INT. 4')): rr(k,x,570,250,520,10); fs(k,hx(col),8); rr(k,x+30,610,190,190,8); fs(k,mix(hx(col),(1,1,1),.2),5); rr(k,x+30,830,190,220,8); fs(k,mix(hx(col),(1,1,1),.2),5); ell(k,x+222,830,12,12,hx('#f2c14e'),4); text(k,n,x+125,554,34,INK,ow=0,font='Lilita One')
+    k.rectangle(-300,1090,1800,400); fs(k,hx('#8a7a68'),6)
+BGS['sca']=dict(f=scale_,front=legno,mus='SNK')
+def cantina(k):
+    grad(k,'#3a2f38','#5a4640'); r=random.Random(5)
+    for y in range(440,1090,62):
+        for i in range(-3,14): x=i*130+(65 if (y//62)%2 else 0); rr(k,x+4,y+4,122,54,8); k.set_source_rgba(*mix(hx('#7a5f54'),hx('#4a3a3a'),r.random()),.75); k.fill()
+    for x,col in((-220,'#6a4630'),(1000,'#6a4630')):
+        for y in(640,790,940): k.rectangle(x,y,300,18); fs(k,hx(col),5); [(rr(k,x+14+i*56,y-70-(i%2)*14,40,70+(i%2)*14,10),fs(k,hx(('#7fae5a','#c8432a','#e8b050','#7a3f6a','#d8d0c0')[(i+y)%5]),4)) for i in range(5)]
+    for i in range(3): ell(k,420+i*130,1040,64,78,hx('#8a5a36'),7); [ (k.move_to(360+i*130,1040+g*36),k.line_to(480+i*130,1040+g*36),k.set_source_rgb(*hx('#3a3a40')),k.set_line_width(9),k.stroke()) for g in(-1,1)]
+    k.rectangle(-300,1110,1800,400); fs(k,hx('#4a3a34'),6)
+def lampc(c,t,x,q):
+    a=.09*math.sin(t*1.5); X=540+240*math.sin(a); limb(c,[(540,430),(X,600)],5,INK,0); g=C.RadialGradient(X,650,20,X,650,760); on=1 if x.get('luce',1) else .12; g.add_color_stop_rgba(0,1,.85,.45,.55*on); g.add_color_stop_rgba(1,1,.8,.4,0); c.set_source(g); c.rectangle(-300,430,1800,1000); c.fill(); c.move_to(X-70,640); c.curve_to(X-54,580,X+54,580,X+70,640); c.close_path(); fs(c,hx('#3f7a6a'),6); ell(c,X,646,22,18,(1,.95,.7) if on==1 else hx('#5a5648'),4)
+    if x.get('buio'): c.set_source_rgba(.03,.03,.10,x['buio']); c.rectangle(-400,400,2000,1200); c.fill()
+BGS['can']=dict(f=cantina,dyn=lampc,front=tavolino,mus='LUL')
+def quad(c,x,y,t,nuovo=0,aperto=0):
+    c.save(); c.translate(x,y); c.rotate(-.04)
+    if aperto:
+        for g in(-1,1): c.move_to(0,-16); c.curve_to(g*60,-52,g*150,-44,g*190,-26); c.line_to(g*190,-2); c.curve_to(g*140,-20,g*60,-24,0,6); c.close_path(); fs(c,hx('#fffaf0' if nuovo else '#f0dcae'),6); [(c.move_to(g*40,-34+i*6),c.line_to(g*160,-36+i*7),c.set_source_rgba(.3,.2,.1,.5),c.set_line_width(3),c.stroke()) for i in range(3)]
+    else:
+        rr(c,-120,-54,240,54,8); fs(c,hx('#2f6f8f' if nuovo else '#8a5a36'),7); c.rectangle(-108,-44,228,34); fs(c,hx('#fffaf0' if nuovo else '#ecd6a4'),4); rr(c,-124,-70,248,28,8); fs(c,hx('#3f86a8' if nuovo else '#9a6a42'),7)
+        for a in(-40,): c.rectangle(a,-74,10,76); fs(c,hx('#d8b078'),4)
+        c.move_to(-35,-72); c.curve_to(-90,-130,-100,-70,-35,-70); c.curve_to(30,-130,40,-70,-35,-70); c.set_source_rgb(*hx('#d8b078')); c.set_line_width(7); c.stroke()
+        if not nuovo: [ell(c,a,-58,w,5,hx('#c8432a'),0,a=.55) for a,w in((50,18),(86,9),(14,8))]
+    c.restore()
+OGG['quad']=quad
+def pag_(c,x,y,t):
+    c.save(); c.translate(x,y); c.rotate(.08); poly(c,[(-70,-190),(66,-196),(74,-20),(50,-6),(24,-22),(0,-4),(-30,-20),(-56,-4),(-74,-16)]); fs(c,hx('#f0dcae'),6); [(c.move_to(-50,-160+i*24),c.line_to(50-(i%2)*24,-162+i*24),c.set_source_rgba(.35,.2,.1,.65),c.set_line_width(5),c.stroke()) for i in range(5)]; ell(c,30,-50,20,14,hx('#c8432a'),0,a=.5); c.restore()
+OGG['pagina']=pag_
+def macco(c,x,y,t):
+    pentola(c,x,y,t); ell(c,x,y-150,106,18,hx('#8f9a4a'),5); [ell(c,x+a,y-152,10,6,hx('#b8c070'),0) for a in(-54,10,56)]; [(c.move_to(x+a,y-154),c.curve_to(x+a-10,y-184,x+a+12,y-190,x+a+4,y-206),c.set_source_rgb(*hx('#4f8f3a')),c.set_line_width(5),c.stroke()) for a in(-20,-10,0)]
+OGG['macco']=macco
+def maccop(c,x,y,t):
+    ell(c,x,y-10,170,26,(1,1,1),6); c.move_to(x-140,y-70); c.curve_to(x-110,y+4,x+110,y+4,x+140,y-70); c.close_path(); fs(c,(1,1,1),7); ell(c,x,y-70,140,30,hx('#8f9a4a'),6); c.move_to(x-70,y-74); c.curve_to(x-30,y-90,x+30,y-56,x+76,y-76); c.set_source_rgb(*hx('#d8c04a')); c.set_line_width(7); c.stroke(); [ell(c,x+a,y-70+b,4,4,INK,0) for a,b in((-30,8),(20,-8),(50,6))]
+OGG['maccop']=maccop
+def sardeb(c,x,y,t,n=9):
+    ell(c,x,y-24,210,40,hx('#c8743a'),7); ell(c,x,y-32,192,32,hx('#e09a5a'),4)
+    P=[(-140,-34),(-84,-28),(-28,-26),(28,-26),(84,-28),(140,-34),(-90,-66),(-20,-66),(60,-66)]
+    for i,(a,b) in enumerate(P[:n]): c.save(); c.translate(x+a,y+b); c.move_to(4,-22); c.curve_to(0,-52,-20,-60,-30,-78); c.curve_to(-4,-70,4,-70,26,-84); c.curve_to(24,-60,18,-50,16,-20); c.close_path(); fs(c,hx('#7f97a8'),5); ell(c,0,-14,32,26,hx('#8fa6b6'),6); ell(c,0,-14,18,14,hx('#d8a050'),4); ell(c,-4,-16,4,4,hx('#5a3018'),0); c.restore()
+    for a,b in((-56,-54),(110,-58),(8,-92)): ell(c,x+a,y+b,24,9,hx('#4f7f3a'),4,.5)
+OGG['sardeb']=sardeb
+def ncas(c,x,y,t,rotta=0):
+    rr(c,x-190,y-96,380,96,20); fs(c,hx('#b85a3a'),8); [rr(c,x+k*206-20,y-74,40,26,10) or fs(c,hx('#b85a3a'),6) for k in(-1,1)]; ell(c,x,y-98,182,34,hx('#d8923a'),7); r=random.Random(4)
+    for i in range(46): g=r.uniform(0,6.28); q=r.uniform(0,1)**.5; a,b=x+168*q*math.cos(g),y-100+26*q*math.sin(g); c.save(); c.translate(a,b); c.rotate(r.uniform(-1,1)); rr(c,-13,-5,26,11,5); fs(c,hx(('#f0c860','#c8632f','#e8a94a','#5a2f4a','#fff0c0')[i%5]),3); c.restore()
+    [ell(c,x+a,y-104+b,20,11,(1,1,1),4) or ell(c,x+a,y-104+b,10,6,hx('#f2b63c'),0) for a,b in((-90,2),(30,-10),(104,6))]
+    for i in range(3): q=(t*.5+i*.33)%1; a=x-60+i*60; c.move_to(a,y-140-q*60); c.curve_to(a+14,y-160-q*60,a-14,y-180-q*60,a,y-200-q*60); c.set_source_rgba(1,1,1,.7*(1-q)); c.set_line_width(9); c.stroke()
+OGG['ncas']=ncas
+def bianco(c,x,y,t,trema=0):
+    a=.05*math.sin(t*16) if trema else 0; ell(c,x,y-14,190,30,hx('#e8ddd0'),6); c.save(); c.translate(x,y-20); c.transform(C.Matrix(1,0,a*2,1,0,0)); c.move_to(-130,0); c.curve_to(-126,-90,-100,-140,-70,-150); c.curve_to(-40,-164,40,-164,70,-150); c.curve_to(100,-140,126,-90,130,0); c.curve_to(60,20,-60,20,-130,0); c.close_path(); fs(c,(1,.99,.96),7); [(c.move_to(g*36,-150),c.curve_to(g*56,-90,g*62,-40,g*64,6),c.set_source_rgba(.6,.5,.4,.25),c.set_line_width(6),c.stroke()) for g in(-1,1)]; [ell(c,b,-154+abs(b)*.05,16,9,hx('#c98a4a'),4,.4) for b in(-36,0,36)]; ell(c,-84,-90,9,30,(1,1,1),0); c.restore()
+OGG['bianco']=bianco
+def mano(c,t,q,dur):
+    c.set_source_rgba(.03,.04,.14,.55); c.paint(); u=min(1,q/.9); v=max(0,min(1,(q-1.5)/.6)); X=1920-820*u+900*v; Y=700
+    limb(c,[(X+900,Y-210),(X+120,Y-20)],150,hx('#3a3242'),12); limb(c,[(X+130,Y-20),(X+40,Y)],80,hx('#f3c6a3'),10); [limb(c,[(X+50,Y-26+i*24),(X-34,Y-34+i*30)],28,hx('#f3c6a3'),8) for i in range(4)]; ell(c,X-2,Y-6,17,20,hx('#f2c14e'),5); ell(c,X-2,Y-26,14,12,hx('#e2445c'),5)
+    if q>1.35: c.save(); c.translate(X-70,Y+20); c.scale(1.6,1.6); pag_(c,0,60,t); c.restore()
+def passi(c,t,q,dur):
+    c.set_source_rgba(1,1,1,.0); c.paint()
+def buio(c,t,q,dur): c.set_source_rgba(.03,.04,.16,.5); c.paint()
+def nero(c,t,q,dur): c.set_source_rgb(.02,.02,.05); c.paint()
+def impronte(c,x,y,t):
+    for i in range(16): r=random.Random(i); ell(c,x+r.uniform(-330,330),y-r.uniform(0,16),r.uniform(30,70),r.uniform(6,12),(1,1,1),0,a=.9)
+    for i in range(4): ell(c,x-250+i*120,y-10-(i%2)*8,26,8,hx('#b8a890'),0); ell(c,x-218+i*120,y-10-(i%2)*8,8,6,hx('#b8a890'),0)
+    for i in range(3): ell(c,x+190+i*46,y-8,12,7,hx('#b8a890'),0); [ell(c,x+178+i*46+j*12,y-17,4,3,hx('#b8a890'),0) for j in range(3)]
+OGG['impronte']=impronte
+def campan(c,x,y,t):
+    c.move_to(x-330,y-150); c.curve_to(x-120,y-60,x+120,y-60,x+330,y-150); c.set_source_rgb(*hx('#d8b078')); c.set_line_width(7); c.stroke()
+    for i,(a,b) in enumerate(((-230,-112),(-110,-82),(0,-74),(110,-82),(230,-112))): c.save(); c.translate(x+a,y+b); c.rotate(.18*math.sin(t*3+i)); c.move_to(-26,44); c.curve_to(-22,10,-16,0,0,0); c.curve_to(16,0,22,10,26,44); c.close_path(); fs(c,hx(('#f2c14e','#b8c2c8')[i%2]),6); ell(c,0,48,8,8,INK,0); c.restore()
+OGG['campan']=campan
+def pacco2(c,x,y,t): rr(c,x-140,y-120,280,120,12); fs(c,hx('#d8b078'),7); c.rectangle(x-14,y-120,28,120); fs(c,hx('#c8432a'),5); [ (c.move_to(x,y-122),c.curve_to(x+g*40,y-200,x+g*110,y-170,x,y-122),c.close_path(),fs(c,hx('#c8432a'),6)) for g in(-1,1)]
+OGG['pacco2']=pacco2
+def favas(c,x,y,t): ell(c,x,y-12,22,13,hx('#c8b070'),5,.3); c.move_to(x-12,y-14); c.line_to(x-2,y-18); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+OGG['fava']=favas
+__all__+=['mano','buio','nero']
+# ================= il palazzo senza luce
+def lumi(c,t,x,q):
+    if not x.get('luce'): c.set_source_rgba(.04,.04,.16,x.get('buio',.5)); c.rectangle(-500,300,2200,1300); c.fill()
+    if x.get('luce'): c.set_source_rgba(1,1,.85,.18); c.rectangle(-500,300,2200,1300); c.fill(); return
+    f=1+.05*math.sin(t*9)+.03*math.sin(t*23)
+    for X in x.get('lum',(200,820)):
+        g=C.RadialGradient(X,1120,20,X,1120,560*f); g.add_color_stop_rgba(0,1,.78,.35,.62); g.add_color_stop_rgba(1,1,.7,.3,0); c.set_source(g); c.rectangle(-500,300,2200,1300); c.fill()
+BGS['kbu']=dict(f=kitn,dyn=lumi,mus='LUL')
+BGS['scb']=dict(f=scale_,dyn=lumi,front=tavolino,mus='LUL')
+def kitl(k): BGS['kitn']['f'](k)
+def lucine(c,t,x,q):
+    c.move_to(-260,520); [c.curve_to(-260+i*270+80,620,-260+i*270+190,620,-260+(i+1)*270,520) for i in range(6)]; c.set_source_rgb(*hx('#3f6f4a')); c.set_line_width(7); c.stroke()
+    for i in range(24): u=(i%4+.5)/4; X=-260+(i//4)*270+u*270; Y=520+75*4*u*(1-u)*1.0+14; on=(int(t*3)+i)%3; ell(c,X,Y,15,19,mix(hx(('#ff5a4a','#ffd23f','#5ad07a','#5aa8ff')[i%4]),(1,1,1),.35 if on else 0),5); (c.set_source_rgba(1,.9,.5,.22),c.arc(X,Y,34,0,7),c.fill()) if on else 0
+BGS['kil']=dict(f=kitn,dyn=lucine,mus='SNK')
+def occhi(c,t,q,dur):
+    c.set_source_rgb(.015,.015,.04); c.paint(); bl=1 if (q%1.7)>.12 else .08
+    for (a,b,y,r) in((365,480,345,40),(890,1005,365,40),(1455,1550,672,34)):
+        for X in(a,b): ell(c,X,y,r,(r+4)*bl,(1,1,1),0); ell(c,X+10*math.sin(q*2.2),y+4,r*.42,r*.42*bl,(.05,.05,.1),0)
+def facciata(on):
+    def f(c,t,q,dur):
+        g=C.LinearGradient(0,0,0,1080); g.add_color_stop_rgb(0,*hx('#141a44')); g.add_color_stop_rgb(1,*hx('#3a3f7a')); c.set_source(g); c.paint(); r=random.Random(4); [ell(c,r.uniform(0,1920),r.uniform(0,500),2.5,2.5,(1,1,.9),0,a=.8) for _ in range(70)]; ell(c,1650,190,80,80,(1,.97,.8),0); ell(c,1690,170,74,74,hx('#1b2250'),0)
+        for x,w,h,k in((60,360,520,'#3a3560'),(1500,380,600,'#3f3866')): c.rectangle(x,1080-h,w,h); fs(c,hx(k),8); [(rr(c,x+50+i*100,1080-h+60+j*130,56,76,6),fs(c,hx('#20244e'),5)) for i in range(3) for j in range(4)]
+        rr(c,520,170,880,960,18); fs(c,hx('#b8765a' if on else '#5a4460'),10); c.rectangle(490,150,940,50); fs(c,hx('#8a4a3a' if on else '#43345a'),9)
+        for j in range(4):
+            for i in range(4):
+                X,Y=580+i*205,250+j*205; sc=i==2; l=on and not sc; rr(c,X,Y,136,150,10); fs(c,hx('#ffd86a') if l else hx('#252850'),8); c.move_to(X+68,Y); c.line_to(X+68,Y+150); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+                if l: c.set_source_rgba(1,.85,.4,.16); c.rectangle(X-24,Y-24,184,198); c.fill()
+                if on and sc and j==1: g=C.RadialGradient(X+68,Y+90,6,X+68,Y+90,150); g.add_color_stop_rgba(0,1,.75,.3,.9); g.add_color_stop_rgba(1,1,.7,.3,0); c.set_source(g); c.arc(X+68,Y+90,150,0,7); c.fill(); rr(c,X+58,Y+92,20,50,4); fs(c,(1,.98,.9),4); ell(c,X+68,Y+76+3*math.sin(t*11),9,16,hx('#ff9a2e'),0)
+    return f
+pal0,pal1=facciata(0),facciata(1)
+def bianco_(c,t,q,dur): c.set_source_rgba(1,1,.92,max(0,1-q/.9)); c.paint()
+def nevica(c,t,q,dur):
+    r=random.Random(8)
+    for i in range(150): x0,v,s=r.uniform(0,1920),r.uniform(300,620),r.uniform(4,13); y=(r.uniform(-900,0)+v*q*1.7); ell(c,x0+30*math.sin(q*3+i),y,s,s,(1,.97,.85),0)
+def phon(c,x,y,t):
+    c.save(); c.translate(x,y); limb(c,[(10,0),(24,-70)],38,hx('#c0306a'),7); c.move_to(-90,-130); c.line_to(40,-146); c.curve_to(96,-146,96,-64,40,-64); c.line_to(-90,-84); c.close_path(); fs(c,hx('#e2508a'),7); c.rectangle(-108,-134,24,54); fs(c,hx('#3a3a48'),6); ell(c,40,-105,24,24,hx('#f7a0c0'),5)
+    for i in range(3): q=(t*2+i*.33)%1; c.move_to(-120-q*70,-126+i*20); c.curve_to(-140-q*70,-140+i*20,-150-q*70,-110+i*20,-172-q*70,-124+i*20); c.set_source_rgba(.6,.8,1,.9*(1-q)); c.set_line_width(7); c.stroke()
+    c.restore()
+OGG['phon']=phon
+def insal(c,x,y,t):
+    c.move_to(x-110,y-76); c.curve_to(x-90,y+4,x+90,y+4,x+110,y-76); c.close_path(); fs(c,hx('#f6f1e4'),7); [ell(c,x+a+4*math.sin(t*14+a),y-84-(i%2)*16,34,20,hx(('#7fc05a','#5fa04a','#9ad070')[i%3]),5,(i-3)*.3) for i,a in enumerate((-84,-54,-24,8,38,68,90))]; [ell(c,x+a,y-96,13,13,hx('#e2503a'),4) for a in(-40,24,60)]
+OGG['insal']=insal
+def sedano(c,x,y,t):
+    [limb(c,[(x+a*.5,y),(x+a,y-120)],19,hx('#a8d070'),6) for a in(-22,0,22)]; [ell(c,x+a,y-134-b_,24,18,hx('#5fa84a'),5,.3*a/20) for a,b_ in((-46,0),(-18,18),(14,20),(44,2),(0,-4))]
+OGG['sedano']=sedano
+def candb(c,x,y,t):
+    ell(c,x,y-8,84,16,hx('#d8b04a'),6); limb(c,[(x,y-10),(x,y-190)],17,hx('#d8b04a'),6)
+    for g in(-1,1):
+        for w,h in((62,150),(120,170)): c.move_to(x,y-90); c.curve_to(x+g*w*.6,y-80,x+g*w,y-90,x+g*w,y-h); c.set_source_rgb(*INK); c.set_line_width(20); c.stroke_preserve(); c.set_source_rgb(*hx('#d8b04a')); c.set_line_width(10); c.stroke()
+    for a,h in((-120,170),(-62,150),(0,190),(62,150),(120,170)): rr(c,x+a-11,y-h-64,22,66,5); fs(c,(1,.98,.92),5); f=1+.15*math.sin(t*12+a); ell(c,x+a,y-h-84,11,20*f,hx('#ff9a2e'),4); ell(c,x+a,y-h-80,5,10,hx('#ffe27a'),0)
+OGG['candb']=candb
+def panec(c,x,y,t,te=0,morso=0):
+    ell(c,x,y-10,200,22,(1,1,1),6); c.move_to(x-170,y-34); c.curve_to(x-170,y-4,x+170,y-4,x+170,y-34); c.close_path(); fs(c,hx('#c98a4a'),7)
+    rr(c,x-172,y-54,344,24,10); fs(c,hx('#fff2d0'),5); [ell(c,x-130+i*52,y-58,32,12,hx('#e2503a'),5) for i in range(6)]; [(rr(c,x-120+i*78,y-78,54,15,5),fs(c,(1,.99,.93),4)) for i in range(4)]; [ell(c,x-96+i*66,y-84,24,5,hx('#8a5a4a'),4,.15) for i in range(4)]
+    if te: [ell(c,x-150+i*13,y-92-(i%4)*7,8,5,hx('#4f7a3a'),0,i) for i in range(24)]
+    else: [ell(c,x-130+i*18,y-88+(i%3)*4,4,3,hx('#4f7a3a'),0) for i in range(15)]
+    c.move_to(x-168,y-92); c.curve_to(x-150,y-168,x+150,y-168,x+168,y-92); c.close_path(); fs(c,hx('#d89a55'),7); [(c.move_to(x+a,y-142),c.line_to(x+a+26,y-120),c.set_source_rgb(*hx('#a86a34')),c.set_line_width(7),c.stroke()) for a in(-70,-10,50)]
+OGG['panec']=panec
+def frasc(c,x,y,t):
+    pentola(c,x,y,t); ell(c,x,y-150,106,20,hx('#e8c868'),5); [ell(c,x+a,y-152+b_,14,7,hx('#5f9a4a'),3) for a,b_ in((-60,3),(-20,-6),(56,2))]; limb(c,[(x+18,y-150),(x+24,y-330)],17,hx('#b07a48'),6)
+OGG['frasc']=frasc
+def frascp(c,x,y,t):
+    ell(c,x,y-10,150,22,(1,1,1),6); c.move_to(x-112,y-18); c.curve_to(x-100,y-84,x+100,y-84,x+112,y-18); c.close_path(); fs(c,hx('#e8c868'),7); [ell(c,x+a,y-50+b_,15,9,hx('#5f9a4a'),4) for a,b_ in((-60,8),(-16,-8),(30,4),(66,14),(0,18))]; q=(t*.5)%1; c.move_to(x,y-90-q*50); c.curve_to(x+14,y-110-q*50,x-14,y-130-q*50,x,y-150-q*50); c.set_source_rgba(1,1,1,.7*(1-q)); c.set_line_width(8); c.stroke()
+OGG['frascp']=frascp
+def cartoc(c,x,y,t):
+    poly(c,[(x-150,y),(x-170,y-60),(x-90,y-50),(x-40,y-74),(x+30,y-52),(x+100,y-72),(x+160,y-50),(x+146,y)]); fs(c,hx('#d8c8a0'),7); limb(c,[(x-70,y-26),(x+64,y-26)],6,(1,1,1),4); [limb(c,[(x-50+i*24,y-44),(x-44+i*24,y-8)],5,(1,1,1),3) for i in range(5)]; poly(c,[(x+64,y-26),(x+96,y-46),(x+92,y-8)]); fs(c,(1,1,1),4); ell(c,x-84,y-26,20,16,(1,1,1),5); ell(c,x-88,y-30,4,4,INK,0)
+OGG['cartoc']=cartoc
+def sardam(c,x,y,t):
+    ell(c,x,y-12,176,26,(1,1,1),6); c.move_to(x-140,y-24); c.curve_to(x-120,y-110,x+120,y-110,x+140,y-24); c.close_path(); fs(c,hx('#e8b84a'),7); r=random.Random(2)
+    for i in range(16): a=r.uniform(-110,90); c.move_to(x+a,y-30-r.uniform(0,40)); c.curve_to(x+a+20,y-80,x+a+36,y-20,x+a+50,y-50); c.set_source_rgb(*hx(('#f6d078','#c98a2e')[i%2])); c.set_line_width(8); c.stroke()
+    [ell(c,x+r.uniform(-90,90),y-r.uniform(40,80),9,6,hx(k),3) for k in('#5a2f3a','#fff0c8')*6]; [(c.move_to(x+a,y-60),c.curve_to(x+a-8,y-80,x+a+8,y-90,x+a+2,y-100),c.set_source_rgb(*hx('#4f8f3a')),c.set_line_width(5),c.stroke()) for a in(-60,-20,24,70)]; [ell(c,x+r.uniform(-100,100),y-r.uniform(50,86),4,3,hx('#a8642e'),0) for _ in range(26)]
+OGG['sardam']=sardam
+def frigog(c,x,y,t): zucch(c,x-60,y) ; sock(c,x+90,y-60,.8,.2,'#4fa3b8',patch=1)
+def zucch(c,x,y): c.save(); c.translate(x,y-26); c.rotate(-.1); rr(c,-110,-24,210,48,24); fs(c,hx('#5f9a4a'),7); [(c.move_to(-90,b_),c.line_to(84,b_),c.set_source_rgba(.8,.95,.6,.6),c.set_line_width(5),c.stroke()) for b_ in(-8,8)]; rr(c,96,-12,24,24,5); fs(c,hx('#a8b870'),5); c.restore()
+OGG['frigog']=frigog
+def interr(c,x,y,t): pass
+__all__+=['occhi','pal0','pal1','bianco_','nevica']
+def ascens(c,t,x,q):
+    lumi(c,t,x,q)
+    for X in(500,): pass
+    rr(c,455,470,430,640,12); fs(c,hx('#6a7078'),9); [(rr(c,480+i*192,500,188,600,6),fs(c,hx('#a8b0b8'),7)) for i in(0,1)]
+    g=0 if not x.get('fess') else 26; c.rectangle(670-g/2,500,4+g,600); fs(c,(.05,.05,.1),5); ell(c,670,620,26,14,hx('#c8372d') if int(t*2)%2 else hx('#6a2a26'),5)
+    for w in(0,1): rr(c,520+w*192,670,108,130,10); fs(c,(.04,.04,.09),6)
+    b=1 if (t%2.1)>.13 else .08
+    for X in(556,592): ell(c,X,730,17,20*b,(1,1,1),0); ell(c,X+4*math.sin(t*1.7),732,7,8*b,(.05,.05,.1),0)
+    [ (c.set_source_rgb(*hx('#e2445c')),c.set_line_width(5),c.arc(X,730,24,0,7),c.stroke()) for X in(554,596)]
+BGS['asc']=dict(f=scale_,dyn=ascens,front=tavolino,mus='SNK')
+def telo(c,t,q,dur): # solo la luce del telefono
+    occhi(c,t,q,dur); g=C.RadialGradient(620,700,10,620,700,300); g.add_color_stop_rgba(0,.6,.8,1,.8); g.add_color_stop_rgba(1,.4,.6,1,0); c.set_source(g); c.arc(620,700,300,0,7); c.fill(); rr(c,570,610,100,180,16); fs(c,hx('#20242e'),6); rr(c,580,626,80,144,8); fs(c,hx('#dfefff'),3); text(c,'1%',620,714,44,hx('#c8372d'),ow=0)
+def ombra(k):
+    def f(c,t,q,dur):
+        c.set_source_rgb(*hx('#3a2f38')); c.paint(); g=C.RadialGradient(960,560,60,960,560,760); g.add_color_stop_rgba(0,1,.82,.45,.95); g.add_color_stop_rgba(1,.9,.6,.3,0); c.set_source(g); c.paint(); c.set_source_rgb(.13,.09,.12); c.save(); c.translate(960,560+10*math.sin(t*2)); w=.06*math.sin(t*5)
+        if k=='mano': [limb(c,[(0,120),(-150+i*75,-150-(20 if 0<i<4 else -30))],58,(.13,.09,.12),0) for i in range(5)]; c.arc(0,120,130,0,7); c.fill(); limb(c,[(0,200),(20,560)],120,(.13,.09,.12),0)
+        if k=='coniglio': c.arc(0,90,150,0,7); c.fill(); c.arc(130,200,190,0,7); c.fill(); [ (c.save(),c.translate(g*60,-60),c.rotate(g*.18+w),c.scale(.32,1),c.arc(0,-130,130,0,7),c.restore(),c.fill()) for g in(-1,1)]; ell(c,-50,70,14,18,(1,.85,.5),0)
+        if k=='aquila':
+            f_=.35*math.sin(t*5)
+            for g in(-1,1): c.move_to(0,-40); c.curve_to(g*200,-260-200*f_,g*480,-230-260*f_,g*640,-120-300*f_); c.line_to(g*560,-60-220*f_); c.line_to(g*520,10-180*f_); c.line_to(g*420,20-120*f_); c.line_to(g*360,80-80*f_); c.line_to(g*240,70); c.line_to(0,130); c.close_path(); c.fill()
+            c.save(); c.scale(.5,1); c.arc(0,40,150,0,7); c.restore(); c.fill(); c.arc(0,-150,74,0,7); c.fill(); c.move_to(50,-180); c.line_to(140,-140); c.line_to(50,-120); c.close_path(); c.fill(); poly(c,[(-60,170),(60,170),(110,300),(0,270),(-110,300)]); c.fill(); ell(c,22,-164,9,11,(1,.85,.5),0)
+        c.restore()
+    return f
+om_m,om_c,om_a=ombra('mano'),ombra('coniglio'),ombra('aquila')
+__all__+=['telo','om_m','om_c','om_a']
+def bacheca(c,x,y,t):
+    limb(c,[(x-120,y),(x-60,y-120)],14,hx('#8a5a36'),5); limb(c,[(x+120,y),(x+60,y-120)],14,hx('#8a5a36'),5); rr(c,x-190,y-300,380,220,10); fs(c,hx('#d8a868'),9); P=[(-130,-250,'#7fae5a'),(-20,-262,'#e58aa8'),(110,-246,'#f2c14e'),(-70,-150,'#8fa6b6'),(70,-146,'#fffaf0')]
+    c.move_to(x-130,y-250); [c.line_to(x+a,y+b_) for a,b_ in((-20,-262),(70,-146),(-70,-150),(110,-246))]; c.set_source_rgb(*hx('#c8372d')); c.set_line_width(5); c.stroke()
+    for i,(a,b_,k) in enumerate(P): c.save(); c.translate(x+a,y+b_); c.rotate((i%3-1)*.1); rr(c,-32,-26,64,58,4); fs(c,(1,1,1),5); (ell(c,0,2,17,19,hx(k),4),ell(c,-6,0,2.5,3,INK,0),ell(c,6,0,2.5,3,INK,0)) if i<3 else text(c,'?' if i==4 else '',0,16,44,hx('#c8372d'),ow=0); (ell(c,0,4,20,9,hx(k),4) if i==3 else 0); ell(c,0,-24,6,6,hx('#c8372d'),3); c.restore()
+OGG['bacheca']=bacheca
+def gelato(c,x,y,t):
+    ell(c,x,y-4,150+8*math.sin(t),13,hx('#f3dcc0'),4); rr(c,x-104,y-84,208,84,14); fs(c,hx('#5aa8c8'),7); rr(c,x-112,y-98,224,22,8); fs(c,hx('#7fc4e0'),6); [ell(c,x+a,y-112-(i%2)*8,44,34,hx(k),6) for i,(a,k) in enumerate(((-58,'#f7b8c8'),(4,'#fff3dc'),(62,'#7a4a30')))]; [(c.move_to(x+a,y-96),c.curve_to(x+a-8,y-60,x+a+10,y-50,x+a+2,y-20-10*math.sin(t+a)),c.set_source_rgb(*hx(k)),c.set_line_width(13),c.set_line_cap(1),c.stroke()) for a,k in((-80,'#f7b8c8'),(-20,'#fff3dc'),(70,'#7a4a30'))]; text(c,'GELATO',x,y-30,34,(1,1,1),ow=6,font='Lilita One')
+OGG['gelato']=gelato

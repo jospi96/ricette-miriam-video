@@ -1,3 +1,4 @@
+import random
 # personaggi degli episodi lunghi: aspetto, posa di base, accessori
 from rig import *; from props3 import *
 _m=lambda **k:dict(dict(face=0,L=(-130,-335),R=(130,-335),wide=1.,mood=.6,brows=(0,0),lid=0,tilt=0,dx=0),**k)
@@ -125,4 +126,13 @@ def w_mic(c,x,y,s,t): c.save(); c.translate(x,y+190*s); c.scale(s,s); limb(c,[(6
 def w_flower(c,x,y,s,t): [ell(c,x+(82+22*math.cos(i*1.257))*s,y+(-100+22*math.sin(i*1.257))*s,16*s,16*s,hx('#e2445c'),4) for i in range(5)]; ell(c,x+82*s,y-100*s,12*s,12*s,hx('#f2c14e'),4)
 def w_visiera(c,x,y,s,t):
     c.save(); c.translate(x,y); c.scale(s,s); c.move_to(-126,-58); c.curve_to(-120,-172,110,-172,118,-58); c.close_path(); fs(c,hx('#e2583c'),7); c.move_to(20,-62); c.curve_to(90,-84,190,-70,204,-40); c.curve_to(150,-34,80,-40,20,-46); c.close_path(); fs(c,hx('#b8412a'),6); ell(c,20,-110,22,22,(1,1,1),5); c.restore()
-WEAR=dict(visiera=w_visiera,detective=w_detective,snork=w_snork,crown=w_crown,mic=w_mic,flower=w_flower,sombrero=w_sombrero,fez=w_fez,cinese=w_cinese,notte=w_notte,milk=w_milk,colander=w_colander,scarf=w_scarf,beret=w_beret,mummy=w_mummy,choco=w_choco,party=w_party)
+def w_aereo(c,x,y,s,t):
+    c.save(); c.translate(x+10*s,y-120*s); c.rotate(.12+.03*math.sin(t*6)); c.scale(s,s); poly(c,[(-120,20),(110,-60),(20,34)]); fs(c,hx('#f0dcae'),6); poly(c,[(-120,20),(110,-60),(-30,-54)]); fs(c,hx('#fff0c8'),6); poly(c,[(-40,10),(20,34),(-20,54)]); fs(c,hx('#d8c08a'),5); c.restore()
+def w_farina(c,x,y,s,t):
+    r=random.Random(3); [ell(c,x+r.uniform(-120,120)*s,y+r.uniform(-130,100)*s,r.uniform(14,34)*s,r.uniform(10,22)*s,(1,1,1),0,a=.8) for _ in range(22)]
+def w_miner(c,x,y,s,t,on=0):
+    c.move_to(x-140*s,y-60*s); c.curve_to(x-130*s,y-196*s,x+118*s,y-196*s,x+128*s,y-60*s); c.close_path(); fs(c,hx('#f2b63c'),7); rr(c,x-156*s,y-72*s,300*s,24*s,10*s); fs(c,hx('#d8952a'),6); ell(c,x-4*s,y-116*s,32*s,30*s,hx('#5a626c'),6); ell(c,x-4*s,y-116*s,22*s,20*s,(1,.97,.7) if on else (.7,.72,.74),4)
+def w_minero(c,x,y,s,t): w_miner(c,x,y,s,t,1); g=C.RadialGradient(x,y-10*s,10,x,y-10*s,210*s); g.add_color_stop_rgba(0,1,.97,.6,.62); g.add_color_stop_rgba(1,1,.95,.5,0); c.set_source(g); c.arc(x,y-10*s,210*s,0,7); c.fill()
+def w_cionaso(c,x,y,s,t): ell(c,x+4*s,y+18*s,19*s,14*s,hx('#6b3d22'),5); ell(c,x+22*s,y+52*s,11*s,8*s,hx('#6b3d22'),4)
+def w_spia(c,x,y,s,t): import props3; props3.w_shades(c,x,y,s,t); props3.w_stache(c,x,y,s,t)
+WEAR=dict(cionaso=w_cionaso,spia=w_spia,miner=w_miner,minero=w_minero,aereo=w_aereo,farina=w_farina,visiera=w_visiera,detective=w_detective,snork=w_snork,crown=w_crown,mic=w_mic,flower=w_flower,sombrero=w_sombrero,fez=w_fez,cinese=w_cinese,notte=w_notte,milk=w_milk,colander=w_colander,scarf=w_scarf,beret=w_beret,mummy=w_mummy,choco=w_choco,party=w_party)
