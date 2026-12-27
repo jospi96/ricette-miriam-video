@@ -3,9 +3,9 @@ import sys,importlib; EPM=sys.argv[1]; MODE=sys.argv[2]; ARG=sys.argv[3:]
 sys.argv=['x','salmone','none']
 import film; import series; from series import *; import props3, rig; from props3 import *; 
 sys.path.insert(0,'/home/claude/corto/voice'); EM=importlib.import_module('lep_'+EPM); SC,V,END,OPT,META=EM.SC,EM.V,EM.END,EM.OPT,EM.META
-ALLC='SMDEZTBCGHJUNRKIYAX'
+ALLC='SMDEZTBCGHJUNRKIYAXPQWVL'
 VD=f'/home/claude/corto/voice/LE_{EPM}/'; PW,PH=1920,1080
-COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1); COLR.update(B=(.85,.75,1),C=(1,.8,.9),G=(1,.82,.75),H=(.75,.9,1),J=(.8,.95,.9),U=(.95,.95,.8),N=(.75,1,.95),R=(.6,1,1),K=(1,.95,.75),I=(.75,.9,1),Y=(1,.85,.6),A=(1,.9,.95),X=(.85,.8,1))
+COLR=dict(S=(.72,.93,1),M=(1,.93,.72),E=(.9,.82,1),Z=(.8,1,.82),T=(1,.86,.7)); COLR['*']=(1,1,1); COLR.update(L=(1,.9,.7),P=(1,.95,.8),Q=(.75,1,.9),W=(1,.85,.8),V=(.72,.93,1)); COLR.update(B=(.85,.75,1),C=(1,.8,.9),G=(1,.82,.75),H=(.75,.9,1),J=(.8,.95,.9),U=(.95,.95,.8),N=(.75,1,.95),R=(.6,1,1),K=(1,.95,.75),I=(.75,.9,1),Y=(1,.85,.6),A=(1,.9,.95),X=(.85,.8,1))
 rd=lambda k:sf.read(VD+k+'.wav',dtype='float32')[0]
 AU={}
 for n,_,_,_,L in SC:
@@ -185,7 +185,7 @@ def person(c,w,x,y,s,t,d,m,talk):
     if talk:
         d['m']=m
         if m>0 and d.get('R') in((110,-340),(130,-335)): d['R']=(135+20*math.sin(t*5),-390+20*math.sin(t*6.5))
-    if w in 'STJUNKI':
+    if w in 'STJUNKIPQWV':
         if ch>.5: d['m']=.3+.3*math.sin(t*24)
         if stir>.5: d['R']=(262+44*math.cos(t*7),-545+10*math.sin(t*7))
         d['sweat']=sweat>.5; seby(c,x,y,s,t,**KS(d)); hx_,hy=x+s*17*(1 if d['face']>=0 else -.6),y-s*712; f=d['face']*34*s

@@ -93,7 +93,29 @@ def _idraulico(c,x,y,s,t,d,X,hy,f):
     c.save(); c.translate(X,hy); c.scale(s,s); c.move_to(-126,-58); c.curve_to(-120,-172,110,-172,118,-58); c.close_path(); fs(c,hx('#6a7a86'),7); c.move_to(20,-62); c.curve_to(90,-84,190,-70,204,-40); c.curve_to(150,-34,80,-40,20,-46); c.close_path(); fs(c,hx('#55636e'),6); c.restore(); c.save(); c.translate(x,y); c.scale(s,s); [limb(c,[(k*56,-570),(k*50,-460)],22,hx('#e0a02f'),8) for k in(-1,1)]; rr(c,-74,-470,148,150,14); fs(c,hx('#e0a02f'),6); text(c,'TUBI',0,-388,42,INK,ow=0,font='Lilita One'); c.restore()
 def _sposa(c,x,y,s,t,d,X,hy,f):
     c.save(); c.translate(X,hy); c.scale(s,s); [(c.move_to(k*30,-150),c.curve_to(k*200,-120,k*210,160,k*190,330),c.line_to(k*130,300),c.curve_to(k*140,120,k*120,-40,k*30,-110),c.close_path(),c.set_source_rgba(1,1,1,.75),c.fill_preserve(),c.set_source_rgb(*INK),c.set_line_width(5),c.stroke()) for k in(-1,1)]; [ell(c,-80+i*40,-146+abs(i-2)*10,24,24,hx(('#fff','#f7b8c8')[i%2] if 0 else ('#ffffff','#f7b8c8')[i%2]),5) for i in range(5)]; c.restore()
-DEC=dict(K=_critico,I=_idraulico,A=_sposa,B=_befana,C=_concetta,G=_mamma,H=_hostess,J=_gaston,U=_ubaldo,N=_nino)
+PAL_L.update(P=dict(T='#f3ead2',B='#e8e4dc'),Q=dict(T='#2f7f7a',B='#2f2422'),W=dict(T='#fbf8f0',nobeard=1),V=dict())
+BASE_L.update(P=_s(mood=.6),Q=_s(mood=.6),W=_s(mood=-.05,brows=(.2,.1)),V=_s(mood=.6))
+def _miteco(c,x,y,s,t,d,X,hy,f):
+    c.save(); c.translate(X,hy); c.scale(s,s); c.rotate(d.get('tilt',0))
+    for g in(-1,1):
+        for i in range(6): a=-.15-i*.24; c.save(); c.translate(g*134*math.cos(a),134*math.sin(a)-6); c.rotate(g*(1.1+i*.24)); ell(c,0,0,26,11,hx('#7fae5a'),4); c.restore()
+    c.move_to(-96,50); c.curve_to(-120,150,-60,232,0,250); c.curve_to(60,232,120,150,96,50); c.curve_to(60,96,-60,96,-96,50); c.close_path(); fs(c,hx('#efece4'),7); [(c.move_to(a,120),c.curve_to(a+6,160,a-6,190,a*.6,214),c.set_source_rgba(.5,.5,.5,.5),c.set_line_width(5),c.stroke()) for a in(-50,-16,18,52)]; h=8+60*d.get('m',0); ell(c,f/s,96,26,h*.5+4,hx('#6a2a2a'),5); c.restore()
+    c.save(); c.translate(x,y); c.scale(s,s); poly(c,[(-120,-560),(-60,-590),(130,-330),(120,-250)]); fs(c,hx('#c8432a'),6); c.restore()
+def _emiro(c,x,y,s,t,d,X,hy,f):
+    c.save(); c.translate(X,hy); c.scale(s,s); c.rotate(d.get('tilt',0)); c.move_to(-128,-30); c.curve_to(-170,-130,-90,-210,0,-206); c.curve_to(90,-210,170,-130,128,-30); c.curve_to(60,-76,-60,-76,-128,-30); c.close_path(); fs(c,hx('#fbf3dc'),7)
+    for a in(-1,0,1): c.move_to(-120+a*20,-60-a*34); c.curve_to(-40,-130-a*30,50,-120-a*30,126,-60-a*20); c.set_source_rgb(*hx('#d8c08a')); c.set_line_width(6); c.stroke()
+    ell(c,0,-96,17,20,hx('#2f8f96'),5); [(c.move_to(g*8+f/s,62),c.curve_to(g*40+f/s,48,g*70+f/s,60,g*80+f/s,40),c.curve_to(g*72+f/s,84,g*30+f/s,84,g*8+f/s,72),c.close_path(),fs(c,hx('#2f2422'),4)) for g in(-1,1)]; c.restore()
+    c.save(); c.translate(x,y); c.scale(s,s); rr(c,-20,-560,40,300,6); fs(c,hx('#e8b84a'),6); [ell(c,0,-520+i*60,9,9,hx('#c8432a'),3) for i in range(4)]; c.restore()
+def _monsu(c,x,y,s,t,d,X,hy,f):
+    c.save(); c.translate(X,hy); c.scale(s,s); c.rotate(d.get('tilt',0)); rr(c,-92,-250,184,180,20); fs(c,(1,1,1),7); [(c.move_to(a,-244),c.line_to(a,-110),c.set_source_rgba(.6,.6,.65,.6),c.set_line_width(5),c.stroke()) for a in(-56,-20,18,54)]; rr(c,-104,-104,208,44,14); fs(c,(1,1,1),7); [ell(c,a,-256,52,40,(1,1,1),7) for a in(-66,66,0)]
+    for g in(-1,1): c.move_to(f/s+g*4,58); c.curve_to(f/s+g*40,40,f/s+g*84,60,f/s+g*104,18); c.curve_to(f/s+g*108,64,f/s+g*50,84,f/s+g*4,68); c.close_path(); fs(c,hx('#3a2a24'),4)
+    c.restore(); c.save(); c.translate(x,y); c.scale(s,s); [ell(c,g*34,-500+i*64,10,10,hx('#c79a2a'),4) for g in(-1,1) for i in range(4)]; poly(c,[(-70,-575),(0,-520),(70,-575),(40,-500),(-40,-500)]); fs(c,hx('#c8372d'),6); c.restore()
+PAL_L.update(L=dict(H='#4a2c1c',H2='#6b4228',CA='#c8a03a',SK='#f4efe2')); BASE_L.update(L=_m(mood=.8))
+def _carmela(c,x,y,s,t,d,X,hy,f):
+    c.save(); c.translate(X,hy); c.scale(s,s); c.rotate(d.get('tilt',0)); c.move_to(-126,-20); c.curve_to(-150,-130,-80,-178,0,-176); c.curve_to(80,-178,150,-130,126,-20); c.curve_to(80,-86,-80,-86,-126,-20); c.close_path(); fs(c,hx('#c8432a'),7); [ell(c,a,b,9,9,(1,1,1),0) for a,b in((-86,-88),(-44,-128),(8,-140),(58,-122),(94,-80),(-10,-104),(36,-98))]
+    for g in(-1,1): c.move_to(120,-40); c.curve_to(170,-60+g*30,186,-40+g*50,150,-30+g*30); c.close_path(); fs(c,hx('#c8432a'),6)
+    c.restore()
+DEC=dict(L=_carmela,P=_miteco,Q=_emiro,W=_monsu,K=_critico,I=_idraulico,A=_sposa,B=_befana,C=_concetta,G=_mamma,H=_hostess,J=_gaston,U=_ubaldo,N=_nino)
 def w_milk(c,x,y,s,t):
     for k in(-1,1): c.move_to(x,y+50*s); c.curve_to(x+k*30*s,y+30*s,x+k*60*s,y+58*s,x+k*84*s,y+36*s); c.curve_to(x+k*70*s,y+84*s,x+k*24*s,y+80*s,x,y+62*s); c.close_path(); fs(c,(1,1,1),4)
     for a in(-80,-30,30,84): q=(t*.9+a*.013)%1; ell(c,x+a*s,y+(130+q*90)*s,8*s,13*s,(1,1,1),3)

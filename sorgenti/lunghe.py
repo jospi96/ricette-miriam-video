@@ -2,7 +2,7 @@
 liste: scrive LN/ep_vox.json e ep_pocket.json ; scegli: controlla, unisce i BIIP, scrive LE_ep/"""
 import sys,json,re,os,glob,subprocess as sp,numpy as np,soundfile as sf
 e,md=sys.argv[1:3]; R=json.load(open(f'LE_{e}.json')); os.makedirs('LN',exist_ok=True)
-VOX=dict(M='donna-d',C='donna-b',J='uomo-documentario',H='americana',U='straniero',K='uomo-seby-e',A='donna-c',Y='donna-e',I='uomo-documentario'); PK=dict(S='giovanni',T='paul',G='eve',B='mary',N='jane',Z='jane',E='anna',R='paul',X='giovanni')
+VOX=dict(M='donna-d',C='donna-b',J='uomo-documentario',H='americana',U='straniero',K='uomo-seby-e',A='donna-c',Y='donna-e',I='uomo-documentario',P='uomo-documentario',Q='uomo-seby-e',W='straniero',L='donna-c'); PK=dict(S='giovanni',T='paul',G='eve',B='mary',N='jane',Z='jane',E='anna',R='paul',X='giovanni',V='giovanni')
 def parti(x): return [q.strip(' ,') for q in re.split(r'BIIP',x)]
 ACC={'beccafico':'beccafìco','beccafichi':'beccafìchi','pinoli':'pinòli','frascatula':'frascàtula'}
 def acc(x):

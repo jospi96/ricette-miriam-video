@@ -41,5 +41,5 @@ Dosi dalla ricetta del Gambero Rosso: https://www.gamberorosso.it/notizie/ricett
 for e in sys.argv[1:]:
     d=D[e]; o=eval(re.search(r'\[\(.*?\)\]',sp.run(['python3','lungo.py',e,'info'],capture_output=True,text=True).stdout).group(0)); T={x[0]:x[1] for x in o}
     C='\n'.join(f"{int(T[k])//60}:{int(T[k])%60:02d} {n}" for k,n in d['cap'])
-    x=f"Titolo: {d['t']}\n\n{d['s']}\n\n{LB}\n\nCAPITOLI\n{C}\n\nLE RICETTE\n\n{d['r']}\n\n{d['q']} Scrivetelo nei commenti!\n\n{d['h']} #lericettedimiriam\n\n{CR}"
+    x=f"Titolo: {d['t']}\n\n{d['s']}\n\n{LB}\n\nCAPITOLI\n{C}\n\nLE RICETTE\n\n{d['r']}\n\n{d['q']} {'Scrivetela' if e=='ladri' else 'Scrivetelo'} nei commenti!\n\n{d['h']} #lericettedimiriam\n\n{CR}"
     assert len(d['t'])<=100 and len(x)<4990; open(f'lung/desc/descrizione_{e}.txt','w').write(x); print(C,len(x))

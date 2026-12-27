@@ -2,7 +2,7 @@
 import sys,json,glob,os,subprocess as sp,pickle,warnings,numpy as np,soundfile as sf,re
 warnings.filterwarnings('ignore')
 e,q=sys.argv[1:3]; J=json.load(open(q)); R={k:(w,x) for k,w,x in json.load(open(f'LE_{e}.json'))}
-V=dict(M='donna-d',C='donna-b',J='uomo-documentario',H='americana',U='straniero',K='uomo-seby-e',A='donna-c',I='uomo-documentario'); PK=dict(S='giovanni',T='paul',G='eve',Z='jane',E='anna',N='jane',B='mary')
+V=dict(M='donna-d',C='donna-b',J='uomo-documentario',H='americana',U='straniero',K='uomo-seby-e',A='donna-c',I='uomo-documentario',P='uomo-documentario',Q='uomo-seby-e',W='straniero',L='donna-c'); PK=dict(S='giovanni',T='paul',G='eve',Z='jane',E='anna',N='jane',B='mary',V='giovanni')
 A=[[],[]]
 for k,wd,say in J:
     w,x=R[k]
