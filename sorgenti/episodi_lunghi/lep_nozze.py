@@ -47,7 +47,7 @@ SC=[
  b('T',"Lei è l'invitata, signora!",T=dict(brows=(.5,.1))),
  b('E',"Appunto. Vengo per la torta.",E=dict(mood=.1)),
  b('D',"Una donna coerente.",D=dict(brows=.5)),
- b('T',"Rosalia, devo dirti una cosa. L'abito l'ho preso a noleggio. Scade alle sei.",T=dict(sweat=1,mood=0),nz=1),
+ b('T',"Rosalia, devo dirti una cosa. Il vestito è in affitto. Scade alle sei.",T=dict(sweat=1,mood=0),nz=1),
  b('A',"Anche il mio.",A=dict(HAP)),
  b('T',"Ti amo.",T=dict(HAP,sweat=0,L=(-50,-440),R=(50,-440)),mus='LUL'),
 ]),

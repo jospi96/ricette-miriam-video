@@ -51,7 +51,7 @@ SC=[
  b('U',"Questa... è la Norma di mia nonna.",U=dict(chew=0,floscio=1,R=(110,-340),mood=.4,brows=(.7,-.5)),mus='LUL',z=(850,935,1.6),fx=[('whine',0,.3)]),
  b('S',"Grazie, maestro.",S=dict(sweat=0,wide=1,mood=1)),
  b('U',"Mi dica il segreto.",U=dict(brows=(.5,-.2))),
- b('S',"Il segreto è... il cuore.",S=dict(L=(-40,-440),brows=(.4,0),lid=.2)),
+ b('S',"Il segreto è il cuore!",S=dict(L=(-40,-440),brows=(.4,0),lid=.2)),
  b('-',1.4,it=dict(l=P('libroc',960,1240)),big=('TONF!',1180,300,200),shake=1,fx=[('thud',0,1.)],S=dict(SHK,L=(-130,-335)),U=dict(wide=1.3),mus=None),
  b('T',"Ti è caduto il cuore.",T=dict(sweat=0,lid=.2,mood=.6),mus='SNK'),
 ]),

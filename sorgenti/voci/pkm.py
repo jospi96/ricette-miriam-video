@@ -1,3 +1,4 @@
+import os; os.environ["HF_HUB_OFFLINE"]="1"; os.environ["TRANSFORMERS_OFFLINE"]="1"
 import torch,json,sys,os,soundfile as sf; from pocket_tts import TTSModel
 torch.set_num_threads(2); s=int(sys.argv[2]); J=[q for q in json.load(open(sys.argv[1])) if not os.path.exists(f'{q[0]}_{s}.wav')]
 if J:

@@ -34,7 +34,7 @@ SC=[
 ('d','par',PA,'VAL',[
  b('M',"Seby... è bellissimo!",M=dict(HAP,L=(-50,-440),R=(50,-440)),eif=1,look=dict(M=(.7,-.3)),D=dict(on='beret'),fx=[('harp',0,.6)],z=(430,960,1.45)),
  b('M',"E dove mangiamo?",eif=1,M=dict(L=(-130,-335),R=(130,-335),brows=(.4,0))),
- b('S',"Qui. Cucino io.",eif=1,S=dict(HAP,R=(60,-560),on='band')),
+ b('S',"Proprio qui. Cucino io!",eif=1,S=dict(HAP,R=(60,-560),on='band')),
  b('-',1.7,eif=0,fx=[('low',0,.9),('tick',.6,.5)],mus=None,S=dict(wide=1.3,mood=0),M=dict(wide=1.3),D=dict(wide=1.4),z=(560,930,1.6)),
  b('M',"Hai visto? Si è spaventata anche lei.",M=dict(wide=1,lid=.2,mood=.8),mus='SNK',eif=0),
  b('S',"Tu siediti, e guarda il panorama. È una sorpresa. Non puoi aiutare.",S=dict(wide=1,mood=.6),eif=0),
@@ -78,7 +78,7 @@ SC=[
  b('S',"Miriam... c'è solo un problema.",S=dict(sweat=1,mood=.1,brows=(.6,-.3)),D=dict(blink=None),mus=None,tx=1130),
  b('M',"Quale?",M=dict(brows=(.5,0),mood=.3),tx=1130),
  b('S',"Per il ritorno ho preso il treno. Sono ventisei ore.",S=dict(mood=.7),tx=1130),
- b('M',"Seby!",M=dict(ANG,wide=1.3),shake=1,fx=[('thud',0,.7)],mus='SNK',tx=1130),
+ b('M',"Ventisei ore?! Ma Seby!",M=dict(ANG,wide=1.3),shake=1,fx=[('thud',0,.7)],mus='SNK',tx=1130),
  b('J',"Allora resto, a finire la mousse.",J=dict(mood=1,lid=.2),tx=1130),
 ]),
 ('z',None,{},'VAL',[]),

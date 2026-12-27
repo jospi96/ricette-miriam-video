@@ -1,0 +1,3 @@
+cd /home/claude/corto
+for x in febbre:Miriam_ha_la_febbre mamma2:Il_compleanno_di_mamma parigi:San_Valentino_a_Parigi corso:Il_corso_di_cucina_di_Seby mondo:Il_giro_del_mondo_in_quattro_piatti pasqua:Pasqua_il_furto_dell_uovo libro:Seby_nel_libro ristorante:Il_ristorante_di_Seby festa:Festa_della_mamma stella:Stella_parla nozze:Il_matrimonio_di_Toto spiaggia:Miriam_cucina_in_spiaggia master:MasterSeby camper:La_gita_in_camper; do e=${x%%:*}; o=${x##*:}
+ [ -f lung/$e/ok ] && [ -f lung/$e/$o.mp4 ] && continue; while [ ! -f voice/LN/$e.ok ]; do sleep 5; done; bash monta.sh $e $o && touch lung/$e/ok; done; echo TUTTO FINITO

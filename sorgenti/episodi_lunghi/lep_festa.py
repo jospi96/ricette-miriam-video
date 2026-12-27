@@ -55,7 +55,7 @@ SC=[
  b('-',2.0,fx=[('munch',.2,.7),('munch',.6,.7),('munch',1.1,.7)],D=dict(mouth_=.4,tongue=1),mus=None,look=dict(S=(.9,0),M=(.9,0),G=(.9,0),E=(.9,0)),z=(1010,985,1.6)),
  b('D',"Il primo è buonissimo. Il secondo è buonissimo.",D=dict(mouth_=0,brows=.6)),
  b('D',"Senza cacao, spero. Io mangio solo la parte bianca.",D=dict(lid=.3)),
- b('S',"Allora? Chi ha vinto?",S=dict(wide=1.3)),
+ b('S',"Allora, chi è che vince?",S=dict(wide=1.3)),
  b('D',"Decido domani. E dopodomani. E anche lunedì.",D=dict(tongue=1),mus='SNK'),
  b('M',"Aspettate. Sono uguali!",M=dict(wide=1.3,brows=(.5,0))),
  b('G',"Uguali?",G=dict(wide=1.3,mood=0)),
