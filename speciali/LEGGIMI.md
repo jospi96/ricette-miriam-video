@@ -8,7 +8,7 @@
 | 24 gen (extra) | La_notte_dei_ladri_di_ricette | approvato, caricato su Buffer |
 | 31 gen | Il_compleanno_di_mamma | approvato, caricato su Buffer |
 | 14 feb | San_Valentino_a_Parigi | approvato, caricato su Buffer |
-| 21 feb (extra) | Il_palazzo_senza_luce | da vedere |
+| 21 feb (extra) | Il_palazzo_senza_luce | approvato, caricato su Buffer |
 | 28 feb | Il_corso_di_cucina_di_Seby | approvato, caricato su Buffer |
 | 14 mar | Il_giro_del_mondo_in_quattro_piatti | approvato, caricato su Buffer |
 | 21 mar (extra) | Seby_e_la_macchina_del_tempo | scritto e disegnato, mancano le voci |
